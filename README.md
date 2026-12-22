@@ -55,7 +55,22 @@ Real fixes from Medusa and Liferay, applied with one needed file left out, as if
 
 Without the skill, reviewers checked only the changed lines, excused a gap they found as "already there before", or raised an alarm about amounts that cannot occur. One run per case and model, so these are early numbers.
 
-A second round used four new cases, adding Django. The skill caught every half-fix except one: reviewers found the second place, then rated it "should fix" because the request named only the first. A final sweep and two more named excuses ("the request only names X", "can be a follow-up") were added. On a rerun, both models caught that case and still approved the complete fix. On one complete fix, both models also flagged two more places that still break the rule and that the real fix left untouched. These rules were written after seeing those failures, so they still need testing on new cases.
+A second round used four new cases, adding Django. The skill caught every half-fix except one: reviewers found the second place, then rated it "should fix" because the request named only the first. A final sweep and two more named excuses ("the request only names X", "can be a follow-up") were added. On a rerun, both models caught that case and still approved the complete fix. On one complete fix, both models also flagged two more places that still break the rule and that the real fix left untouched. These rules were written after seeing those failures, so the next two rounds used only new cases, with the skill unchanged.
+
+**Third round: no gain.** Three half-fixes from Django. Reviewers caught 5 of 6 with the skill and 5 of 6 without it. Two of the cases were too easy to show a difference. In the third, Sonnet with the skill missed the real gap and blocked on behaviour that Django's tests show is deliberate. A fourth case, meant to be a complete fix, was dropped because it was not complete by the wording of its request.
+
+**Fourth round: harder cases.** Seven changes from Medusa, Liferay and Django, bugs and new features. In the five half-done ones, the missing place was mostly in another layer or module.
+
+| | Sonnet, no skill | Sonnet, skill | Opus, no skill | Opus, skill |
+|---|---|---|---|---|
+| Half-done changes caught | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
+| Complete changes approved | 1 of 2 | 2 of 2 | 2 of 2 | 1 of 2 |
+
+What this shows so far:
+
+- The skill helped Sonnet. It did not improve Opus's score, which was already high.
+- Known limit: the skill can block a complete change over an older problem nearby that the request does not cover. Opus did this once.
+- Each case ran once per model, with and without the skill, and the reviewers only read code. Treat these as early numbers.
 
 ## Use
 
