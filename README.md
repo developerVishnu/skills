@@ -5,6 +5,7 @@ Stack-agnostic skills for coding agents working on large codebases. Each skill i
 | Skill | What it does | Status |
 |---|---|---|
 | [investigate](investigate/SKILL.md) | Given a ticket, message or prompt, finds where the change belongs and everything it affects, before any code is written | Tested |
+| [review](review/SKILL.md) | Checks a change against what it is meant to achieve, including places it should have touched but did not | Tested |
 
 ## investigate
 
@@ -36,6 +37,23 @@ On four tickets not used while writing the skill (one run per ticket and model):
 Later versions made agents show the cause step by step before listing files (fewer confidently wrong causes) and reuse existing code before designing new code.
 
 Known limit: with Sonnet, case files list more places than the real fixes changed. A review step should trim them.
+
+## review
+
+Input: local changes, a diff, a branch or a pull request, plus the request it is for. If an `investigate` case file exists, review uses it as a checklist.
+
+Output: **ready** or **not ready**, with blockers (each with how the problem still happens), should-fix items, nits, questions for the requester and what was not checked. Saved as `.work/<request-id>/review.md`.
+
+### How it was tested
+
+Real fixes from Medusa and Liferay, applied with one needed file left out, as if a developer were about to push a half-fix. One case was the complete, correct fix, to catch false alarms. The reviewer was asked "I fixed this ticket, check it before I push", with no hint about what was missing.
+
+| Model | Right verdict and gap found, without the skill | With the skill |
+|---|---|---|
+| Opus | 2 of 4 | 4 of 4 |
+| Sonnet | 1 of 4 | 4 of 4 |
+
+Without the skill, reviewers checked only the changed lines, excused a gap they found as "already there before", or raised an alarm about amounts that cannot occur. One run per case and model, so these are early numbers.
 
 ## Use
 
