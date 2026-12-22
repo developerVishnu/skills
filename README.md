@@ -55,6 +55,8 @@ Real fixes from Medusa and Liferay, applied with one needed file left out, as if
 
 Without the skill, reviewers checked only the changed lines, excused a gap they found as "already there before", or raised an alarm about amounts that cannot occur. One run per case and model, so these are early numbers.
 
+A second round used four new cases, adding Django. The skill caught every half-fix except one: reviewers found the second place, then rated it "should fix" because the request named only the first. A final sweep and two more named excuses ("the request only names X", "can be a follow-up") were added. On a rerun, both models caught that case and still approved the complete fix. On one complete fix, both models also flagged two more places that still break the rule and that the real fix left untouched. These rules were written after seeing those failures, so they still need testing on new cases.
+
 ## Use
 
 Copy a skill folder into your agent's skills directory, for example `.claude/skills/investigate/`.

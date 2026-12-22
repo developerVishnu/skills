@@ -50,13 +50,17 @@ Search by name for the function, field or check that was changed, and open each 
 | **Should** | A real weakness that does not break the rule: a missing test, a misleading message, a fragile spot |
 | **Nit** | Style, naming, wording |
 
-Three ways a review gets the severity wrong:
+Five ways a review gets the severity wrong:
 
-- **Excused as old.** "This existed before the change" or "can be a follow-up" does not lower the severity. If the gap breaks the rule from step 1, it is a **Blocker**, however old it is.
+- **Excused as old.** "This existed before the change" does not lower the severity. If the gap breaks the rule from step 1, it is a **Blocker**, however old it is.
 - **Excused as out of the diff.** A blocker is often in a file the diff never opened. That is where step 3 looks.
+- **Measured against the request's wording.** "The request only names X" describes how the problem was reported, not where it can happen. A copy of the same fault in Y breaks the same rule: **Blocker**.
+- **Deferred.** "Worth a follow-up ticket", "fix here or later" and "check with the requester" do not lower the severity. If the change ships as it is and the rule still breaks, it is a **Blocker**. Put a question under **Questions** only when every answer the requester could give keeps the rule.
 - **Raised for something that cannot happen.** A gap is a blocker only if you can say how it happens with real inputs and real data. Before calling it one, check for deliberate limits: tolerances, rounding, validation upstream, and tests that pin the behaviour on purpose. If the request's wording seems to forbid a deliberate limit, raise it as a question, not a blocker.
 
 Keep the review about this change. Point out where a fix is needed; leave the redesign to whoever fixes it.
+
+**Sweep before the verdict.** Go back over every **Should**, **Question** and anything you called similar, related or a follow-up. For each one, write one line answering: *if this ships as it is, can the rule still be broken?* Yes means it becomes a **Blocker**. No means say what stops it.
 
 ## 5. Write the review
 
