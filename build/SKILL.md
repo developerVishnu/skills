@@ -19,7 +19,11 @@ The usual failure is saying it works without having seen it work. A result you d
 
 Read `.work/<request-id>/case.md` and `.work/project.md` if they exist. The person must have approved the plan; if you cannot tell, ask. If their answers are not yet in the case file, add them under `## Agreed`, with the date, before you start: the reviewer sees only what is written down.
 
-Without a case file: go ahead only if the change is one place in one module and you can write its **rule** (the one sentence that must hold afterwards). Otherwise say it needs investigating first.
+Without a case file, write the **rule** (the one sentence that must hold afterwards) and find the places to change. Then:
+
+- **They said to skip the investigation, or to just build it:** do that. First say in two or three lines what you understood and which places you will change, then carry on. Stop and ask only if the request has two meanings that lead to different changes, or if the change could lose data or is hard to undo.
+- **They did not say, and it is one place in one module:** build it.
+- **They did not say, and it is more than that:** start with the [investigate skill](../investigate/SKILL.md), and come back here when the plan is approved.
 
 Then look before you touch anything:
 
@@ -85,3 +89,12 @@ Save as `.work/<request-id>/build.md`, unless told otherwise. The top part is fo
 ```
 
 In **Proof**, "before" and "after" are results you saw. Write "not run" where you did not run it. Do not commit or push.
+
+## 7. Hand over to review
+
+Do this without being asked, unless the person wanted only the code.
+
+The review needs fresh eyes. If your tool can start a separate helper with its own empty context, have it follow the [review skill](../review/SKILL.md). Give it the request, the request id and the folder, and nothing about what you think of the result. If it cannot, ask the person to open a new session and say "review <request-id>", and stop.
+
+- **Ready:** continue with the [ship skill](../ship/SKILL.md). It prepares everything and asks before anything is sent.
+- **Not ready:** fix the blockers as in [references/review-comments.md](references/review-comments.md), then have it reviewed again by a new helper. If a fix would change what was agreed, ask first. If the second review is not ready either, stop and show the person what is left.

@@ -98,7 +98,7 @@ The top part is for a person who does not read code. Write it last, in everyday 
 **Why:** <one or two sentences: what still goes wrong, and for whom>
 **What must be fixed:** <in everyday words, or "Nothing">
 **How sure:** <what was checked by reading, what was run, what was not checked>
-**Your decision:** <questions with your recommendation, or "Approve the push?">
+**Your decision:** <questions with your recommendation, or "Nothing: ready to be sent">
 
 ---
 # Details
@@ -115,4 +115,4 @@ The top part is for a person who does not read code. Write it last, in everyday 
 - <what you could not verify, such as tests you could not run>
 ```
 
-Leave out empty sections, except **Blockers** and **Not checked**: write "none" there only if that is true. Show the top part in your reply. Post nothing to a pull request or ticket until the person has seen the exact text and agreed.
+Leave out empty sections, except **Blockers** and **Not checked**: write "none" there only if that is true. Show the top part in your reply and stop there: whoever asked for the review takes the next step. If the person asked for it themselves and the verdict on their own change is ready, offer to prepare the push with the [ship skill](../ship/SKILL.md). Post nothing to a pull request or ticket until the person has seen the exact text and agreed.

@@ -24,7 +24,11 @@ flowchart LR
 | [review](review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
 | [ship](ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
 
-You can start anywhere. `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
+You ask once, for example "fix this ticket: ...", and say yes twice: to the plan, and to the push. The steps in between follow each other by themselves. If you ask only for a check or a plan, it stops there. Going live always needs its own yes.
+
+The review runs in a fresh session, because people and models both excuse their own mistakes. If your tool cannot start one by itself, you are asked to open it.
+
+You can also start anywhere. `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
 
 ## What you get
 
@@ -54,7 +58,8 @@ This lowers the chance of made-up answers. It does not remove it, so read the br
 ## Use
 
 1. Copy the skill folders into the place your coding tool reads skills from. For Claude Code that is `.claude/skills/` in your project.
-2. Ask in your own words: "set up this project", "investigate this ticket: ...", "build the plan", "review PR 42", "ship it".
+2. Once per project, say "set up this project".
+3. Then ask in your own words: "fix this ticket: ...", "check whether this ticket is right", "review PR 42", "ship it".
 
 The folder names are common words. If your tool already has a command with the same name, such as `review`, ask for the skill by its path or rename the folder and the `name` line in its `SKILL.md`.
 

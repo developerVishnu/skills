@@ -41,9 +41,29 @@ Liferay LPD-119550: a script typed into a rich text field runs for everyone who 
 - `build` says what to do without a branch naming style, and when tests cannot run.
 - The history search in `investigate` and `review` skips mass edits. Before, it could print more than 100,000 file names.
 
+### Compared with another public skill set
+
+Three solved Django bugs, not used before, against [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (version of 2026-12-19). Sonnet on both sides, one run each, same tickets, same rules, same starting code. Scored with Django's own tests from the real fixes, which were hidden and really run. Two small libraries that Django needs were replaced by stand-ins.
+
+| Bug | These skills | The other set |
+|---|---|---|
+| A custom relation name is ignored | Pass | Pass |
+| False "already exists" on values not generated yet | Pass | Missed unique constraints |
+| Admin search crashes | Crash fixed, wrong rows for yes/no fields left | The same |
+| All hidden tests pass | **2 of 3** | **1 of 3** |
+
+- Neither side broke an existing test that was run (three to nine test folders per bug).
+- Extra checks written afterwards: these skills also covered loading the related object in bug 1. The other set also covered "unique for date" in bug 2, which these skills and the real fix both miss.
+- Cost: about 265,000 tokens against 248,000.
+- **These skills were not followed fully.** No run wrote its case, build or review file, and one skipped the review. In the third bug the agent noticed the wrong rows, and reported them as a note instead of fixing them. The other set's agent did not mention them.
+- The review could not run in a new session, because helpers were not allowed for either side.
+- The margin is one bug in three. It shows a direction, not a winner for all cases. There was no run without any skills.
+
 ### Not tested
 
-- Going from one step to the next without being asked: every step was started by hand
+- Going from one step to the next without being asked. This was added after the tests, in which every step was started by hand
+- `build` without a plan
+- Haiku, and the current version of the whole flow with Opus 5.5
 - A real commit, push, pull request, release or roll back
 - New features, refactors, upgrades, very large work, and reviewing a plan
 - Tickets read directly from Jira, Azure DevOps or GitHub

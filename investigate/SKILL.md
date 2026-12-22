@@ -127,4 +127,6 @@ Leave out empty sections, except **Unknown**: write "none" there only if that is
 
 Show the top part in your reply, then stop. Building starts after the person approves.
 
-When they answer, add their answers to the case file under `## Agreed`, with the date: what they approved, changed or accepted losing. Later steps may run in a new session and see only what is written down.
+When they answer, add their answers to the case file under `## Agreed`, with the date: what they approved, changed or accepted losing. Later steps may run in a new session and see only what is written down. If an answer changes the plan, correct the plan too, and ask again only if that brings a choice or risk they have not seen.
+
+**Then carry on by yourself, if they asked for the work to be done** ("fix this", "add this"): once the plan is approved, continue with the [build skill](../build/SKILL.md). They should not have to ask for it. If they asked only to check, plan, estimate or explain, stop here.
