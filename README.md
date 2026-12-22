@@ -1,77 +1,67 @@
 # Agent skills
 
-Stack-agnostic skills for coding agents working on large codebases. Each skill is a folder with a `SKILL.md`, plus optional `references/` and `scripts/`.
+Five skills that take a request from "someone reported this" to "it is live and it works", for any project and any language.
 
-| Skill | What it does | Status |
-|---|---|---|
-| [investigate](investigate/SKILL.md) | Given a ticket, message or prompt, finds where the change belongs and everything it affects, before any code is written | Tested |
-| [review](review/SKILL.md) | Checks a change against what it is meant to achieve, including places it should have touched but did not | Tested |
+They are made for large codebases, where the hard part is not writing the change. It is finding every place it belongs, and knowing that it works.
 
-## investigate
+```mermaid
+flowchart LR
+  S[setup<br/>once per project] --> I[investigate]
+  I --> A{{you approve<br/>the plan}}
+  A --> B[build]
+  B --> R[review]
+  R --> P{{you approve<br/>the push}}
+  P --> H[ship]
+  R -. not ready .-> B
+  H -. new problem .-> I
+```
 
-Input: a request from any source: a ticket (any tracker), a message or a prompt.
+| Skill | What it does for you |
+|---|---|
+| [setup](setup/SKILL.md) | Learns the project: exact versions, structure, rules, how to build and test |
+| [investigate](investigate/SKILL.md) | Checks whether the request is right, finds where the change belongs, and plans it |
+| [build](build/SKILL.md) | Writes a failing test, then the change that makes it pass, and shows real results |
+| [review](review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
+| [ship](ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
 
-Output: a one-page **case file**, saved as `.work/<request-id>/case.md` in the repository being investigated:
+You can start anywhere. `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
 
-- **Rule**: the outcome that must hold when the work is done
-- **Cause**: how the problem happens, step by step, with `file:line`
-- **Size**: small, medium or large, and how to split a large one
-- **Change / Safe / Unknown**: every place that can break the rule, each with one label
-- **Reuse**: existing code to use instead of writing new code
-- **Prove it**: a test per change that fails now and passes after
-- **Noticed**: related problems that are not part of this request
+## What you get
 
-Add `.work/` to the investigated repository's `.gitignore` if case files should stay local.
+Each step leaves a short file in `.work/`, which stays on your computer and out of your project's history. Each file starts with a brief in everyday words:
 
-### How it was tested
+> **What's wrong:** If the same product is on two lines of an order, the shop checks each line separately. With 10 in stock, two lines of 6 both pass, so 12 are sold.
+>
+> **What should happen:** The shop adds the lines together before checking stock.
+>
+> **Is the request right?** Yes
+>
+> **How sure:** Sure about the cause, from reading the code. Not tested by running it yet.
+>
+> **Your decision:** Should we also look for orders that were already oversold?
 
-Real, already-fixed tickets from two large open-source codebases (Medusa and Liferay). Agents got the code as it was before each fix, with later history removed. Each agent's list of files to change was then compared with the files the real fix changed.
+The technical details come below it, each with the file and line, or the command, it came from.
 
-On four tickets not used while writing the skill (one run per ticket and model):
+## What the skills will not do
 
-| Model | Complete without the skill | Complete with the skill |
-|---|---|---|
-| Opus | 2 of 4 | 4 of 4 |
-| Sonnet | 3 of 4 | 3 of 4, with more extra files |
+- Push, post, merge or release without your yes to that exact action
+- Say something works without having run it. If tests cannot run, the work is marked **not proven**
+- Change a request silently. Wrong points are reported with proof, and you decide
+- State a version from memory, or add new use of something your version marks as deprecated
 
-Later versions made agents show the cause step by step before listing files (fewer confidently wrong causes) and reuse existing code before designing new code.
-
-Known limit: with Sonnet, case files list more places than the real fixes changed. A review step should trim them.
-
-## review
-
-Input: local changes, a diff, a branch or a pull request, plus the request it is for. If an `investigate` case file exists, review uses it as a checklist.
-
-Output: **ready** or **not ready**, with blockers (each with how the problem still happens), should-fix items, nits, questions for the requester and what was not checked. Saved as `.work/<request-id>/review.md`.
-
-### How it was tested
-
-Real fixes from Medusa and Liferay, applied with one needed file left out, as if a developer were about to push a half-fix. One case was the complete, correct fix, to catch false alarms. The reviewer was asked "I fixed this ticket, check it before I push", with no hint about what was missing.
-
-| Model | Right verdict and gap found, without the skill | With the skill |
-|---|---|---|
-| Opus | 2 of 4 | 4 of 4 |
-| Sonnet | 1 of 4 | 4 of 4 |
-
-Without the skill, reviewers checked only the changed lines, excused a gap they found as "already there before", or raised an alarm about amounts that cannot occur. One run per case and model, so these are early numbers.
-
-A second round used four new cases, adding Django. The skill caught every half-fix except one: reviewers found the second place, then rated it "should fix" because the request named only the first. A final sweep and two more named excuses ("the request only names X", "can be a follow-up") were added. On a rerun, both models caught that case and still approved the complete fix. On one complete fix, both models also flagged two more places that still break the rule and that the real fix left untouched. These rules were written after seeing those failures, so the next two rounds used only new cases, with the skill unchanged.
-
-**Third round: no gain.** Three half-fixes from Django. Reviewers caught 5 of 6 with the skill and 5 of 6 without it. Two of the cases were too easy to show a difference. In the third, Sonnet with the skill missed the real gap and blocked on behaviour that Django's tests show is deliberate. A fourth case, meant to be a complete fix, was dropped because it was not complete by the wording of its request.
-
-**Fourth round: harder cases.** Seven changes from Medusa, Liferay and Django, bugs and new features. In the five half-done ones, the missing place was mostly in another layer or module.
-
-| | Sonnet, no skill | Sonnet, skill | Opus, no skill | Opus, skill |
-|---|---|---|---|---|
-| Half-done changes caught | 3 of 5 | 5 of 5 | 5 of 5 | 5 of 5 |
-| Complete changes approved | 1 of 2 | 2 of 2 | 2 of 2 | 1 of 2 |
-
-What this shows so far:
-
-- The skill helped Sonnet. It did not improve Opus's score, which was already high.
-- Known limit: the skill can block a complete change over an older problem nearby that the request does not cover. Opus did this once.
-- Each case ran once per model, with and without the skill, and the reviewers only read code. Treat these as early numbers.
+This lowers the chance of made-up answers. It does not remove it, so read the brief before you approve.
 
 ## Use
 
-Copy a skill folder into your agent's skills directory, for example `.claude/skills/investigate/`.
+1. Copy the skill folders into the place your coding tool reads skills from. For Claude Code that is `.claude/skills/` in your project.
+2. Ask in your own words: "set up this project", "investigate this ticket: ...", "build the plan", "review PR 42", "ship it".
+
+The folder names are common words. If your tool already has a command with the same name, such as `review`, ask for the skill by its path or rename the folder and the `name` line in its `SKILL.md`.
+
+Tickets can come from anywhere. Pasted text always works. Jira, Azure DevOps and GitHub work when your coding tool is connected to them.
+
+The skills are plain Markdown and need only Git. So far they have been tried in Claude Code only; other tools that read `SKILL.md` files may work, but that is not checked yet.
+
+## Does it work?
+
+See [TESTING.md](TESTING.md) for what was measured, what went wrong and what is not known yet.

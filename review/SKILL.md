@@ -1,6 +1,6 @@
 ---
 name: review
-description: Checks a code change against what it is meant to achieve, including places the change did not touch but should have, before it is pushed or merged. Use when asked to review, check or approve local changes, a diff, a branch or a pull request, or to say whether a fix is complete and ready to push.
+description: Checks a change or a plan against what it is meant to achieve, including places it did not touch but should have, before it is pushed or merged. Use when asked to review, check or approve local changes, a diff, a commit, a branch, a pull request or a plan, or to say whether a fix is complete and ready to push.
 ---
 
 # Review
@@ -9,9 +9,13 @@ Decide whether the change does what it is for, and whether anything it should ha
 
 The usual failure is reviewing only the lines in the diff. Those lines can be correct while the problem the change was meant to fix still happens through another path.
 
+To get the change from a commit, a branch or a pull request, or to review a plan, read [references/sources.md](references/sources.md). For local changes, use `git status` and `git diff HEAD`. To check whether a ticket is right, use an investigation instead.
+
+If you wrote the change earlier in this conversation, say so and suggest a review in a new session. People and models both excuse their own gaps.
+
 ## 1. Write what the change must achieve
 
-Find out what the change is for: the ticket, message or prompt that asked for it, including its comments, parent and linked items. If `.work/<request-id>/case.md` exists, read it too: it lists the places an earlier investigation expected to change. Treat it as a checklist to verify, not as proof.
+Find out what the change is for: the ticket, message or prompt that asked for it, including its comments, parent and linked items. If an earlier investigation left a case file (`.work/<request-id>/case.md`), leave it closed until the end of step 3. Read first, its list becomes your list, and whatever it missed you miss too.
 
 If nothing says what the change is for, work it out from the diff and commit messages, write it down as your assumption, and ask when two readings would lead to different verdicts.
 
@@ -24,9 +28,18 @@ Words like "never", "must not" and "any" set how wide the rule is. Take them lit
 
 ## 2. Check the changed lines
 
-Read the whole diff (`git diff`, plus `git status` for new files), then the code around each change, not only the changed lines.
+Read the whole diff, including new files, then the code around each change, not only the changed lines.
 
 For each change, check that it does what it claims: the conditions, the cases it skips, empty and null values, error paths, and whether a check runs before or after the value it checks is used. Compare it with similar code that already works.
+
+Then look for these, using `.work/project.md` or the project's lock files for versions:
+
+- **Hidden symptom**: the error is swallowed, retried or special-cased, and the cause is still there.
+- **Weakened test**: an assertion removed, loosened or skipped to make the change pass.
+- **Wrong version**: a feature the installed version does not have, or a new use of something it marks as deprecated.
+- **Cost**: a query or remote call per item, everything loaded to use a part, or new work on every request. Say how much data makes it matter.
+- **Access and input**: a new way to reach data without the permission check that similar code makes, or outside input used without validation.
+- **More than was asked**: changes the request does not need.
 
 ## 3. Find where the rule can still break
 
@@ -38,9 +51,16 @@ This is the step a review most often skips. Look for each of these, in code the 
 - **Copies**: the same faulty logic written elsewhere. Search for a distinctive line of the code that was fixed.
 - **Readers of what changed**: code that now receives a new null, error, value or order, including the user interface.
 
-Search by name for the function, field or check that was changed, and open each use. Then run this for each changed file. It lists files that usually change together with it:
+Search by name for the function, field or check that was changed, and open each use. Then look at what usually changes together with each changed file:
 
-`bash <this skill's folder>/scripts/cochange.sh path/to/file`
+1. `git log --no-merges -n 10 --format="%h %s" -- path/to/file` lists its last changes.
+2. For those about similar behaviour, `git show --shortstat --format= <id>` gives the number of files. Skip mass edits with more than about 60, then list the others with `git show --name-only --format= <id>`. If a message names a ticket, `git log --format=%h --grep=<ticket>` finds its other commits.
+
+Write down the places you found. **Then open the case file**, if there is one, and compare:
+
+- **Only in the case file:** open the code and judge it yourself. Its labels are claims to check, including the ones that say a place is safe.
+- **Only in your list:** keep it. The case file not mentioning a place says nothing about whether it is safe.
+- **Side notes** (such as "Noticed" or "Unknown"): leads, not requirements. One becomes a blocker only if you can show, with real inputs, that it breaks the rule from step 1 or something that worked for this project's own code or documented use.
 
 ## 4. Judge each finding
 
@@ -60,17 +80,29 @@ Five ways a review gets the severity wrong:
 
 Keep the review about this change. Point out where a fix is needed; leave the redesign to whoever fixes it.
 
+**Already agreed.** A loss or limit listed under `## Agreed` in the case file is not a blocker. Report it under **Should** if the person may not have known how far it goes. An open question with no recorded answer is not agreement: ask.
+
 **Sweep before the verdict.** Go back over every **Should**, **Question** and anything you called similar, related or a follow-up. For each one, write one line answering: *if this ships as it is, can the rule still be broken?* Yes means it becomes a **Blocker**. No means say what stops it.
 
 ## 5. Write the review
 
 Verdict: **ready** only when there are no blockers.
 
-```markdown
-# Review: <request title or id>
-**Rule:** <one sentence>
-**Verdict:** ready | not ready
+Save it as `.work/<request-id>/review.md` at the repository root, next to any case file, and do not commit it. Keep `.work/` out of version control: unless it is already ignored, add `.work/` to the file printed by `git rev-parse --git-path info/exclude`. If told to use another place or format, do that and keep these distinctions.
 
+The top part is for a person who does not read code. Write it last, in everyday words: no file or code names, and nothing the details do not show.
+
+```markdown
+# Review: <plain title>
+**Verdict:** Ready | Not ready
+**Why:** <one or two sentences: what still goes wrong, and for whom>
+**What must be fixed:** <in everyday words, or "Nothing">
+**How sure:** <what was checked by reading, what was run, what was not checked>
+**Your decision:** <questions with your recommendation, or "Approve the push?">
+
+---
+# Details
+**Rule:** <one sentence>
 ## Blockers
 - `path:line`: what is wrong, and how the rule still breaks (inputs or steps)
 ## Should
@@ -83,6 +115,4 @@ Verdict: **ready** only when there are no blockers.
 - <what you could not verify, such as tests you could not run>
 ```
 
-Leave out empty sections, except **Blockers** and **Not checked**: write "none" there only if that is true.
-
-Save it as `.work/<request-id>/review.md` at the repository root, next to any case file. Do not commit it unless asked. If you were told to put the result somewhere else or in another format, do that instead and keep these distinctions.
+Leave out empty sections, except **Blockers** and **Not checked**: write "none" there only if that is true. Show the top part in your reply. Post nothing to a pull request or ticket until the person has seen the exact text and agreed.
