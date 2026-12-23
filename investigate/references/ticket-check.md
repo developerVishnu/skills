@@ -1,6 +1,6 @@
 # Ticket check
 
-Use this alone when asked to review a ticket, or as step 1 of an investigation when the request makes claims about the code.
+Use this alone when asked to review a ticket, or during an investigation when the request makes claims about the code.
 
 A ticket mixes three things: what someone saw, what they think causes it, and what they want done. The first is evidence. The other two can be wrong.
 
