@@ -100,6 +100,12 @@ export class Ledger {
     s.runs.push({ command: command.trim().replace(/\s+/g, " ").slice(0, 200), exit, code: (await this.look(this.cwd))?.id })
   }
 
+  /** No check for the current request. */
+  skip(id) {
+    const s = this.sessions.get(id)
+    if (s) s.checked = true
+  }
+
   async state(id) {
     const s = this.sessions.get(id)
     if (!s) return
@@ -142,7 +148,7 @@ The request, again:
 ${request}
 """
 
-1. Which case that its words cover does not work yet? Look first at what your own report calls open, a leak, a limit, not proven or not done. Close it now. If there are several ways, that is not a question for the person: take the smallest one that meets the request and say which.
+1. Which case that its words cover does not work yet? Look first at what your own report calls open, a leak, a limit, not proven or not done. Then search the project for the siblings of what you changed: other places that do the same, and other kinds of the same thing. List them, and try each one the words cover. Close every gap now. If there are several ways, that is not a question for the person: take the smallest one that meets the request and say which.
 2. Which doubt could you test here, for example with a large amount of data? Test it now and fix what breaks.
 3. Which change does no part of the request need? Take it back.
 4. If the tests did not pass on this exact code, run the ones for what you changed.

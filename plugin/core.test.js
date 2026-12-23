@@ -59,3 +59,14 @@ test("stays silent outside Git", async () => {
   await ledger.asked("s", "fix it")
   assert.equal(await ledger.finish("s"), undefined)
 })
+
+test("a stopped request is not checked, the next one is", async () => {
+  const { w, ledger } = world()
+  await ledger.asked("s", "fix it")
+  w.id = "b"
+  ledger.skip("s")
+  assert.equal(await ledger.finish("s"), undefined)
+  await ledger.asked("s", "and this")
+  w.id = "c"
+  assert.ok(await ledger.finish("s"))
+})

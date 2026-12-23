@@ -2,11 +2,14 @@
 
 *"Trust me, it works."* These skills make the AI prove it.
 
-Five skills that take a request from "someone reported this" to "it is live and it works", for any project and any language. They work with Claude Code, OpenCode, Codex and Cursor.
+Five short skills that take a request from "someone reported this" to "it is live and it works", for any project and any language. For OpenCode there is also a plugin that checks what the AI really did.
 
-They give the work a fixed shape: the request is checked before it is built, every claim comes with its proof, and nothing leaves your computer without your yes.
+- **It asks first whether anything should be built.** Is the request right? Does it exist already, in your project or in a library you have? Is there a simpler way?
+- **It looks around the change**: who uses it, where the same logic is copied, what happens with a lot of data.
+- **It changes only what was asked**, and only reports the rest.
+- **Every claim comes with its proof**, and nothing leaves your computer without your yes.
 
-**Do they make the AI solve more problems?** In our tests, no: about as many as without them. What they measurably did was keep changes clean. See [Does it work?](#does-it-work)
+What this changes in practice, and what it does not, is under [Does it work?](#does-it-work)
 
 ```mermaid
 flowchart LR
@@ -59,9 +62,46 @@ The technical details come below it, each with the file and line, or the command
 - Change a request silently. Wrong points are reported with proof, and you decide
 - State a version from memory, or add new use of something your version marks as deprecated
 
-These are instructions, not locks. Read the brief before you approve, and keep your tool's own permission settings on.
+In the skills these are instructions, not locks. Read the brief before you approve, and keep your tool's own permission settings on.
 
-## Install
+## OpenCode: everything in one line
+
+Works with version 1 (1.18.29 or newer) and version 2. Add one line to `opencode.json`, in your project or in `~/.config/opencode/`:
+
+| Version | Line |
+|---|---|
+| 1 | `"plugin": ["trustme@git+https://github.com/developerVishnu/skills.git"]` |
+| 2 | `"plugins": ["trustme@git+https://github.com/developerVishnu/skills.git"]` |
+
+Restart OpenCode. The first start needs Git and takes a little longer. You get:
+
+| Part | What it does |
+|---|---|
+| The five skills | As described above. Do not install them a second time |
+| **Finish check** | When the AI says it is done and code has changed, the plugin sends it back **once**: with your request, the files that changed, and whether tests really passed on exactly this code. It must close gaps it only mentioned, and take back what nobody asked for |
+| **Guard** | Asks you before a push, a forced push, `git reset --hard`, deleting whole folders, publishing, deploying and similar commands |
+| `trustme-checker` | A helper with a fresh view that cannot edit. Ask for it: "let trustme-checker try to prove this wrong" |
+
+The finish check stays silent when no code changed, when you stopped the AI (tried in version 1 only), and outside Git. It costs one extra round per change. In version 1 it does not run with `opencode run`, which exits too early.
+
+Options, if you want something else:
+
+```json
+"plugin": [["trustme@git+https://github.com/developerVishnu/skills.git", { "push": "allow" }]]
+```
+
+In version 2:
+
+```json
+"plugins": [{ "package": "trustme@git+https://github.com/developerVishnu/skills.git", "options": { "push": "allow" } }]
+```
+
+- `"push": "allow"` lets normal pushes through and still asks before a forced one.
+- `"check": false` switches the finish check off, `"guard": false` the guard.
+
+The guard knows common commands, not every way to do damage. The plugin sends nothing anywhere and stores nothing.
+
+## Install the skills only (Claude Code, Codex, Cursor, OpenCode)
 
 You need [Node.js](https://nodejs.org) 22.20 or newer. In your project folder, run:
 
@@ -94,23 +134,18 @@ If a skill does not show up, restart the tool.
 
 Tickets can come from anywhere. Pasted text always works. Jira, Azure DevOps and GitHub work when your coding tool is connected to them.
 
-The skills are plain Markdown and need only Git. **All quality tests so far ran in Claude Code.** OpenCode and Codex were only checked to find all five skills after installation. Cursor was not tried: its documentation names the folder used here. How well the skills work in these three is not known yet.
+The skills are plain Markdown and need only Git. What was tested where is under [Does it work?](#does-it-work).
 
 ## Does it work?
 
-Measured on real, already solved Django problems, with the project's own hidden tests as the judge:
+Small tests, so take them as signs:
 
-| Problems not used while writing the skills | Without skills | With `trustme-build` |
-|---|---|---|
-| Solved | 35 of 40 | 36 of 40 |
-| Whole files rewritten by accident | 12 of 40 | 0 of 40 |
-| Time per problem | | about 1.5 to 2 times as long |
+- **Requests with traps** (already built, wrong, half done, slow with much data), Haiku, first try: 4 of 6 solved without skills, 5 of 6 with them. On a second project 5 of 6 without, 6 of 6 with. Both differences are one task and can be chance.
+- **Strong models** such as Sonnet solve most things alone. In single runs the skills stopped before a wrong request was built. They also keep changes small: in an earlier round with version 3, 0 of 40 files were rewritten by accident instead of 12 of 40.
+- **Finish check:** on Django problems it was not tuned for, it closed 2 of 4 gaps the AI had left open. It broke none of the four right solutions it was tried on, though its wording changed in between.
+- **Cost:** with the skills and the check, a change takes clearly longer.
 
-On four Liferay problems, a much larger project, Sonnet covered 13 of 14 places with the skills and 12 of 14 without, and avoided one serious mistake. Those changes were only read, not run, so this is a first sign.
-
-So use them if you want readable changes, briefs in everyday words, proof for each claim and a fixed point for your yes. Do not use them expecting a cheaper model to solve problems it could not solve before.
-
-The skills were shortened and changed in a few places after these numbers were taken. A small comparison of old and new found no harm, and that the trap notes save a later session some time.
+The skills were tested with Claude models in Claude Code. In OpenCode the plugin was tested in both versions with free models, but not with Sonnet, Opus or Haiku. Codex was only checked to find the skills, and Cursor was not tried.
 
 [TESTING.md](TESTING.md) has the details, what went wrong, and what was never tried.
 

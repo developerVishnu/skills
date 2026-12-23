@@ -88,6 +88,7 @@ function addRules(config, options) {
 
 async function server({ client, directory }, options = {}) {
   const ledger = new Ledger(directory)
+  const using = new Map()
   const isMain = async (id) => !(await client.session.get({ path: { id } })).data?.parentID
   const hooks = {
     config: safe(async (config) => {
@@ -107,16 +108,22 @@ async function server({ client, directory }, options = {}) {
   if (options.check === false) return hooks
   return {
     ...hooks,
-    "chat.message": safe((input, output) => ledger.asked(input.sessionID, words(output.parts))),
+    "chat.message": safe((input, output) => {
+      const { agent, model } = output.message
+      using.set(input.sessionID, { agent, model })
+      return ledger.asked(input.sessionID, words(output.parts))
+    }),
     "tool.execute.after": safe(async (input, output) => {
       if (input.tool === "bash") await ledger.ran(input.sessionID, input.args?.command, output.metadata?.exit)
     }),
     event: safe(async ({ event }) => {
+      const id = event.properties?.sessionID
+      // Stopped by the person or by an error: the check must not start the work again.
+      if (event.type === "session.error" && id) return ledger.skip(id)
       if (event.type !== "session.idle") return
-      const id = event.properties.sessionID
       if (!(await isMain(id))) return
       const text = await ledger.finish(id)
-      if (text) await client.session.promptAsync({ path: { id }, body: { parts: [{ type: "text", text }] } })
+      if (text) await client.session.promptAsync({ path: { id }, body: { ...using.get(id), parts: [{ type: "text", text }] } })
       else {
         const state = await ledger.state(id)
         if (state?.changed) await client.tui.showToast({ body: { message: receipt(state), variant: state.tests === "passed" ? "success" : "warning" } })
