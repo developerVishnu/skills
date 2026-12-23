@@ -1,18 +1,18 @@
 ---
 name: trustme-setup
-description: Records the facts about a project that later work needs, such as exact versions, structure, conventions, and how to build and test, each with its source. Use once when starting work in a repository, when asked to set up or learn a project, or when its versions, build or structure have changed.
+description: Records a project's exact versions, working commands and traps. Use once when starting in a repository, when asked to set up or learn a project, or when its versions or build changed.
 ---
 
 # Setup
 
-Write a **project profile**: one page of facts, so later work follows this project instead of general habits. Every line comes from a file you opened or a command you ran, and names it. Never fill a gap from memory.
+Write a **project profile**: at most one page of facts that someone new would get wrong. Leave out what a look at the folders or the readme shows; a summary of those costs time in every later session and helps nobody. Every line comes from a file you opened or a command you ran, and names it. Never fill a gap from memory.
 
 Change nothing in the project. Ask before you install, upgrade or start anything.
 
 ## 1. Read
 
 - **Exact versions** of the language, framework and main libraries, from lock files first. A range such as "^4.2" is not a version. If parts of the repository differ, record each part.
-- **Structure**: the folders that matter and how a new module is laid out.
+- **Structure**: only what surprises, such as a change that always needs a second file, or two folders that look alike and only one is used.
 - **Rules**: contributor guides, agent instruction files, style settings and pull request templates. Then the last 20 or so commits, which show what people really do.
 - **Build, test and lint commands**: from the automated check files first, since those really run.
 - **Where work lives**: `git remote -v`, ticket tracker, branch and commit style.
@@ -24,6 +24,8 @@ Change nothing in the project. Ask before you install, upgrade or start anything
 ## 2. Try it
 
 Confirm that the needed tools are installed in the right versions. Run the smallest test command that proves tests work here. Ask first if it takes more than a few minutes or needs an install or a service that is not running. Record **works**, **fails** with the reason, or **not tried**.
+
+Write under **Traps** what went wrong on the way: the obvious command that does not work here and the one that does, and tests that already fail without any change, by name. That list is never complete, so a failure that is not on it still has to be checked against the unchanged code.
 
 ## 3. Write it down
 
@@ -42,12 +44,13 @@ Read from commit <id> on <date>
 ## Structure
 ## Rules to follow
 ## Commands
+## Traps
 ## Avoid
 ## Do not edit
 ## Where work lives
 ## Not known
 ```
 
-Show the part above the line in your reply.
+Leave out empty sections. Show the part above the line in your reply. If the project has an `AGENTS.md` or `CLAUDE.md` that lacks the commands or traps, offer the exact lines to add, because every session reads that file.
 
 To refresh it, see what changed with `git diff --stat <commit id> -- <files>`, and read only those files again. If the profile and the project disagree, the project is right.

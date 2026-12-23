@@ -1,6 +1,6 @@
 ---
 name: trustme-review
-description: Checks a change or a plan against what it is meant to achieve, including places it did not touch but should have, before it is pushed or merged. Use when asked to review, check or approve local changes, a diff, a commit, a branch, a pull request or a plan, or to say whether a fix is complete and ready to push.
+description: Checks whether a change or plan does everything it is meant to. Use when asked to review or check local changes, a commit, a branch, a pull request or a plan, or whether a fix is complete.
 ---
 
 # Review
@@ -9,7 +9,7 @@ Decide whether the change does everything it is for. Do not edit the code; the r
 
 The lines in the diff are usually right. What reviews miss is the place the diff never touched, and the claim that sounded right and was never run.
 
-For a commit, branch, pull request or plan, read [references/sources.md](references/sources.md) first. For local changes use `git status` and `git diff HEAD`, and open new files. If you wrote the change in this conversation, say so and suggest a review by a fresh helper.
+For a commit, branch, pull request or plan, read [references/sources.md](references/sources.md) first. For local changes use `git status` and `git diff HEAD`, and open new files. If you wrote the change in this conversation, or this conversation was copied to you, say so and suggest a review by a helper that starts with an empty context and gets only the request and where the change is.
 
 ## 1. List what the request covers, before you read the diff
 
@@ -35,7 +35,7 @@ Run the tests of the changed modules.
 ## 3. Judge
 
 - **Blocker**: a sentence of the request is still not true somewhere, or something that worked is broken. It stays a blocker if the gap is old, is outside the diff, or the author has already mentioned it. Say how it happens with real inputs. If you cannot, it is not a blocker.
-- **Minor**: everything else. A place on your list where the request is not met is never minor, however rare or "safe" it looks.
+- **Minor**: everything else that has a consequence. Leave out matters of taste. A place on your list where the request is not met is never minor, however rare or "safe" it looks.
 - **Question**: only when both answers would leave the request fulfilled.
 
 Only the requester can narrow the request, or an entry under `## Agreed` in the case file. A colleague's note, a comment or the author's report is a claim to check, not a limit.

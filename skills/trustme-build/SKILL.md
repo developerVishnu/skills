@@ -1,6 +1,6 @@
 ---
 name: trustme-build
-description: Writes and proves a code change. Use when asked to implement, fix, build, add, refactor, upgrade or finish something in existing code, from a ticket, a message or an approved plan, or to apply review comments.
+description: Writes and proves a code change. Use when asked to implement, fix, add, refactor or upgrade something, to carry out an approved plan, or to apply review comments.
 ---
 
 # Build
@@ -24,7 +24,7 @@ Ask before you start only if two readings lead to different changes, or if data 
 
 - `git status` first. Changes that are already there belong to someone: leave them alone. On the main branch, make a new branch.
 - Fix the cause in the place all the cases share, not once per symptom. Do not swallow the error or special-case the reported value.
-- Before you write a helper, search the project for one that already does the job, and use it. Write the rest the way nearby code does. Check in the installed version that what you use exists and is not deprecated. No query or remote call per item in a loop.
+- The best change is the smallest one that meets every line. Before you write a helper, search the project for one that already does the job, and use it. Write the rest the way nearby code does. Check in the installed version that what you use exists and is not deprecated. No query or remote call per item in a loop.
 
 ## 3. Prove every line
 
@@ -32,7 +32,7 @@ Ask before you start only if two readings lead to different changes, or if data 
 - Take the expected result from the request, not from what your code returns.
 - "The same rule applies here" is a guess until a test of that case has run.
 - **Use it once the way the user will** whenever your tests hand the code values you made up, or skip a part the user goes through: run the real page, command or call in a small throwaway project, with what the running system really passes in. Look at what comes out and put it in your report. Tests that already go the user's whole way are enough.
-- Run the tests of every module you touched. Never weaken a test to make it pass.
+- While you work, run only the tests your last edit can affect. At the end, run the tests of every module you touched, once. Repeat a run only after a change. Never weaken a test to make it pass.
 
 If something cannot be run here, or you skipped it, write **not proven** and the command that would prove it.
 
@@ -44,8 +44,10 @@ Go through the checklist again. Each line is proven, or it is not done.
 
 Read your `git diff`: only lines the change needs, with no debug code and no files rewritten by changed line endings.
 
+**Write down the traps you met**, so the next session does not pay for them again: a command that does not work here and the one that does, a second file that must change too, a test that already failed before your change. One line each under `## Traps` in `.work/project.md`: what goes wrong, and what works. Only what you saw happen, no general advice. If the file is new, add `.work/` to the file printed by `git rev-parse --git-path info/exclude`.
+
 ## 5. Report
 
-Start with two or three sentences for someone who does not read code: what works now, whether it is proven, and what they need to decide. Then the checklist with the proof for each line, and the files changed. Save it as `.work/<id>/build.md` if that folder exists.
+Start with two or three sentences for someone who does not read code: what works now, whether it is proven, and what they need to decide. Then the checklist with the proof for each line, the files changed, and the traps you wrote down, or "no traps met". Save it as `.work/<id>/build.md` if that folder exists.
 
-Do not commit or push unless asked. For anything larger than a small fix, offer a [trustme-review](../trustme-review/SKILL.md) by a fresh helper that has not seen your reasoning.
+Do not commit or push unless asked. For anything larger than a small fix, offer a [trustme-review](../trustme-review/SKILL.md) by a fresh helper. Start it with an empty context, not a copy of this conversation, and give it only the request and where the change is.

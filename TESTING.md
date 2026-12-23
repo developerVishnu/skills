@@ -6,7 +6,39 @@ The skills were tested under their old names, without `trustme-`. This page stil
 
 Most cases ran once per model, so small differences mean nothing.
 
-## Current version
+## Latest changes (2026-12-23)
+
+After reading current studies and advice from people who build coding agents, a few things changed: shorter descriptions, a project profile that holds only what would surprise a newcomer, notes about traps, fewer repeated test runs, and a reviewer that starts with an empty context. Old and new texts were then compared. All runs with Sonnet unless noted.
+
+**Picking the right skill.** 28 typical first messages with the answers fixed beforehand, one run each with Sonnet and Haiku. Old and new descriptions: 28 of 28 every time. The new ones are about a third shorter. The tools add their own instructions in real use, which this test did not have.
+
+**Notes about traps.** A small project made for this test, in which the obvious test command fails and two tests are broken from the start. Three pairs of sessions per version: the second session starts fresh with a different task.
+
+| Second session | Old | New |
+|---|---|---|
+| Sessions that began with a wrong test command | 1 of 3 | 0 of 3 |
+| Knew that the two failing tests were not its fault | 0 of 3 | 2 of the 2 that ran them |
+| Average time | 74 seconds | 59 seconds |
+
+All six solved the task. In a first, easier project, only 1 of 3 sessions wrote a note, so the instruction was moved to an earlier step. In the harder project all 3 did. On Django, several runs mentioned a small trap in the report and did not note it, so the notes are not reliable yet.
+
+**Coding.** Four Django problems with hidden tests. All four had been used before, so this checks for harm and does not prove a gain.
+
+| Problem | Old | New |
+|---|---|---|
+| H1 | failed | failed |
+| H4 | failed, then solved | solved, then solved |
+| F4 | failed | solved |
+| F6 | solved | solved |
+
+- The result of H4 changed between two runs of the same old text, so differences this small can be luck.
+- In H1 both versions missed the same case and reported it as "not done", although the request's words covered it. A sentence against this was tried: 1 of 2 further runs solved it. That is not reliable, so the sentence was removed. **This weakness is still there.**
+- The second new run of H4 also had that sentence.
+- Cost of the new text on the first run of each: 7% more tokens, about the same time.
+
+**Not measured:** the changes to `setup`, `investigate`, `review` and `ship`.
+
+## The version before these changes
 
 Method: real bugs and features that Django has already solved. The agent got the code from before the fix, without later history, and a ticket written in a user's words. Some tickets contained a false claim from a "colleague". Django's own tests from the real fix were hidden and decided the result.
 

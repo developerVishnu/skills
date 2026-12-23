@@ -1,11 +1,11 @@
 ---
 name: trustme-investigate
-description: Checks whether a request is right, finds where the change belongs and everything it touches, and plans the work before any code is written. Use when given a ticket, bug report, feature request, chat message or prompt asking for a change, when asked to review or check a ticket, to plan, estimate or split work, or to answer a "where/why does this happen" question about existing code, especially in a large or unfamiliar repository.
+description: Finds the cause and every place a change must touch, and plans it before code is written. Use for a ticket, bug report or feature request that is unclear, large or in unfamiliar code, to check, plan, estimate or split a ticket, or to answer where or why something happens in the code.
 ---
 
 # Investigate
 
-Find out whether the request is right, where the change belongs and what else it touches, and plan it. Leave the code as it is; the result is a **case file**.
+Find out whether the request is right, where the change belongs and what else it touches, and plan it. Leave the code as it is; the result is a **case file**, or for a small change the brief alone.
 
 The first right place is usually found. What gets lost is the second one: never searched for, or noticed and written off as "optional".
 
@@ -64,9 +64,11 @@ Give each place one label:
 - Order the steps, each with the test that fails now and passes afterwards.
 - Size: **small** is one place, **medium** several places with one clear design, **large** has open design choices or needs several reviews.
 
-## 5. Write the case file
+## 5. Write it down
 
-Save it as `.work/<id>/case.md` at the repository root, with the ticket id or a short name. Unless `.work/` is already ignored, add it to the file printed by `git rev-parse --git-path info/exclude`.
+**Small**: put the brief below and the list of places in your reply, without a file.
+
+**Medium or large**: write a case file before you report, because the next steps read it. Save it as `.work/<id>/case.md` at the repository root, with the ticket id or a short name. Unless `.work/` is already ignored, add it to the file printed by `git rev-parse --git-path info/exclude`.
 
 The top part is for someone who does not read code: everyday words, no file or code names, under a minute to read.
 

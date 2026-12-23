@@ -22,7 +22,7 @@ flowchart LR
 
 | Skill | What it does for you |
 |---|---|
-| [trustme-setup](skills/trustme-setup/SKILL.md) | Learns the project: exact versions, structure, rules, how to build and test |
+| [trustme-setup](skills/trustme-setup/SKILL.md) | Learns the project: exact versions, rules, how to build and test, and the traps a newcomer falls into |
 | [trustme-investigate](skills/trustme-investigate/SKILL.md) | Checks whether the request is right, finds where the change belongs, and plans it |
 | [trustme-build](skills/trustme-build/SKILL.md) | Writes a failing test, then the change that makes it pass, and shows real results |
 | [trustme-review](skills/trustme-review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
@@ -36,7 +36,9 @@ You can start anywhere, and for a small, clear change you should: `trustme-build
 
 ## What you get
 
-`trustme-setup` and `trustme-investigate` save a short file in `.work/`, and the later steps add theirs next to it. The folder stays on your computer and out of your project's history. Every result starts with a brief in everyday words:
+`trustme-setup` and `trustme-investigate` save a short file in `.work/`, and the later steps add theirs next to it. The folder stays on your computer and out of your project's history.
+
+`trustme-build` also notes the traps it meets, such as a test command that does not work here and the one that does. The next session reads them first. Every result starts with a brief in everyday words:
 
 > **What's wrong:** If the same product is on two lines of an order, the shop checks each line separately. With 10 in stock, two lines of 6 both pass, so 12 are sold.
 >
@@ -107,6 +109,8 @@ Measured on real, already solved Django problems, with the project's own hidden 
 On four Liferay problems, a much larger project, Sonnet covered 13 of 14 places with the skills and 12 of 14 without, and avoided one serious mistake. Those changes were only read, not run, so this is a first sign.
 
 So use them if you want readable changes, briefs in everyday words, proof for each claim and a fixed point for your yes. Do not use them expecting a cheaper model to solve problems it could not solve before.
+
+The skills were shortened and changed in a few places after these numbers were taken. A small comparison of old and new found no harm, and that the trap notes save a later session some time.
 
 [TESTING.md](TESTING.md) has the details, what went wrong, and what was never tried.
 
