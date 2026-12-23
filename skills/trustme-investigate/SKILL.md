@@ -45,4 +45,4 @@ For someone who does not read code, in everyday words, under a minute:
 
 Below it the details with `file:line`. If it is more than one place, save it as `.work/<id>/case.md` before you reply, keep `.work/` out of Git with `.git/info/exclude`, and add their answers under `## Agreed`.
 
-Stop there. Go on with [build](../trustme-build/SKILL.md) once they agree, or at once if they asked for the work and nothing needs a decision.
+Stop there. Go on with [build](../trustme-build/SKILL.md) once they agree. Go on at once only if they asked for the work, nothing needs a decision, and it touches no money, stored data, access rights or interface that others use.

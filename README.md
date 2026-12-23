@@ -31,7 +31,7 @@ flowchart LR
 | [trustme-review](skills/trustme-review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
 | [trustme-ship](skills/trustme-ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
 
-Start with `trustme-investigate`, for example "investigate this ticket and fix it: ...". After you approve the plan it goes on to `trustme-build`, which offers a `trustme-review`, which offers to `trustme-ship`. If you ask only for a check or a plan, it stops there. Pushing and going live each need their own yes.
+Start with `trustme-investigate`, for example "investigate this ticket and fix it: ...". After you approve the plan it goes on to `trustme-build` (a small, harmless fix you asked for is done at once), which offers a `trustme-review`, which offers to `trustme-ship`. If you ask only for a check or a plan, it stops there. Pushing and going live each need their own yes.
 
 Let the review run in a fresh session, because people and models both excuse their own mistakes.
 
@@ -142,6 +142,7 @@ Small tests, so take them as signs:
 
 - **Requests with traps** (already built, wrong, half done, slow with much data), Haiku, first try: 4 of 6 solved without skills, 5 of 6 with them. On a second project 5 of 6 without, 6 of 6 with. Both differences are one task and can be chance.
 - **Large real projects:** on four NestJS problems the skills made no difference: Sonnet solved 4 of 4 with and without them, Haiku 2 of 4. Liferay changes were compiled, but its tests could not run.
+- **Whole cycle,** a small new project, from setup to release: Sonnet and Haiku both got through with a complete change and asked before every push. At the release, 3 of 3 runs with `trustme-ship` warned that going back would refund customers too much. Without it, 0 of 3 did.
 - **Strong models** such as Sonnet solve most things alone. In single runs the skills stopped before a wrong request was built. They also keep changes small: in an earlier round with version 3, 0 of 40 files were rewritten by accident instead of 12 of 40.
 - **Finish check:** on hard Django problems it was not tuned for, 2 of 5 unfinished solutions became complete. That is less than hoped. It broke none of the four right solutions it was tried on, though its wording changed in between.
 - **Cost:** with the skills and the check, a change takes clearly longer.

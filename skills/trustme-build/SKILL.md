@@ -16,6 +16,7 @@ If something existing gives what was asked, use it, switch it on or finish it, a
 
 ## 2. Write a checklist
 
+- If there is a case file, first add what the person agreed to or decided under `## Agreed`. The next session knows only what is written there.
 - One line for every demand, in the request's own words. The example it gives is only one of the cases.
 - "Any", "every", "never" and "the same as" cover every case the code knows: list them by searching, one line each.
 - **Look around the change**: who calls or reads it, copies of the same logic, and what later steps do with the result.
