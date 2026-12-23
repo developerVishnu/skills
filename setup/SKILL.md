@@ -1,45 +1,33 @@
 ---
 name: setup
-description: Records the facts about a project that every later step needs, such as exact versions, structure, conventions, and how to build and test, each with its source. Use once when starting work in a repository, when asked to set up or learn a project, or when its versions, build or structure have changed.
+description: Records the facts about a project that later work needs, such as exact versions, structure, conventions, and how to build and test, each with its source. Use once when starting work in a repository, when asked to set up or learn a project, or when its versions, build or structure have changed.
 ---
 
 # Setup
 
-Produce a **project profile**: one page of facts about this project, so later work follows the project instead of general habits.
+Write a **project profile**: one page of facts, so later work follows this project instead of general habits. Every line comes from a file you opened or a command you ran, and names it. Never fill a gap from memory.
 
-The usual failure is writing what projects like this normally do. Every line in the profile comes from a file you opened or a command you ran, and says which.
+Change nothing in the project. Ask before you install, upgrade or start anything.
 
-Change nothing in the project itself. Do not install, upgrade or start anything without asking.
+## 1. Read
 
-## 1. Read before asking
+- **Exact versions** of the language, framework and main libraries, from lock files first. A range such as "^4.2" is not a version. If parts of the repository differ, record each part.
+- **Structure**: the folders that matter and how a new module is laid out.
+- **Rules**: contributor guides, agent instruction files, style settings and pull request templates. Then the last 20 or so commits, which show what people really do.
+- **Build, test and lint commands**: from the automated check files first, since those really run.
+- **Where work lives**: `git remote -v`, ticket tracker, branch and commit style.
+- **Do not edit**: generated and vendored files, and what they are generated from.
+- **Avoid**: what the installed versions deprecate and people here might reach for, from build warnings, the installed source or its upgrade notes, with what this project uses instead.
 
-| Fact | Where to look |
-|---|---|
-| Exact versions of the language, framework and main libraries | Lock files first, then dependency and build files, container files, version files. A range such as "^4.2" is not a version: find what is installed or locked |
-| Structure | Top-level folders, workspace or module files. In a large repository, describe the parts that matter and how a new module is laid out |
-| Rules people wrote down | Contributor guides, agent instruction files, code style and lint settings, pull request templates |
-| Rules people follow | The last 20 or so commits: message style, branch names, whether tests and release notes come with changes |
-| Build, test and lint commands | Automated check files, since those are the commands that really run, then scripts and guides |
-| Where work lives | `git remote -v`, commit messages and templates usually show the ticket tracker and code host |
-| Do not touch | Generated folders, vendored code, files that say they are generated and from what |
+"There is none" is a fact too: write it only after the check that would have found one. Otherwise write "not checked".
 
-"There is none" is a fact like any other: write it only after running the check that would have found one. Otherwise write "not checked".
+## 2. Try it
 
-If parts of the repository use different versions, record them per part.
+Confirm that the needed tools are installed in the right versions. Run the smallest test command that proves tests work here. Ask first if it takes more than a few minutes or needs an install or a service that is not running. Record **works**, **fails** with the reason, or **not tried**.
 
-## 2. Check what you can
+## 3. Write it down
 
-- Confirm that the tools the commands need are installed, and compare their versions with what the project asks for.
-- Run the smallest test command that proves tests work here: one file or one module. If it would take more than a few minutes, needs an install, or needs a service that is not running, ask first.
-- Record the result as it is: **works**, **fails** with the reason, or **not tried**.
-
-## 3. Note what the versions rule out
-
-For the framework and main libraries, look for deprecation warnings in the build output, "deprecated" marks in the installed source, and the upgrade notes that come with it. List only what someone working here is likely to reach for by mistake, with what the project uses instead. If you could not check, write "not checked". Do not fill this in from memory.
-
-## 4. Write the profile
-
-Save it as `.work/project.md` at the repository root. Keep `.work/` out of version control: unless it is already ignored, add `.work/` to the file printed by `git rev-parse --git-path info/exclude`.
+Save it as `.work/project.md` at the repository root. Unless `.work/` is already ignored, add it to the file printed by `git rev-parse --git-path info/exclude`. Never write down passwords, tokens or private addresses: name the setting, not its value.
 
 ```markdown
 # <project name>
@@ -51,27 +39,15 @@ Save it as `.work/project.md` at the repository root. Keep `.work/` out of versi
 # Details
 Read from commit <id> on <date>
 ## Versions
-| What | Version | Read from |
 ## Structure
-- `path`: what lives here
 ## Rules to follow
-- <rule> (`source`)
 ## Commands
-| For | Command | Result here |
 ## Avoid
-- <deprecated or banned thing>: use <what> instead (`source`)
 ## Do not edit
-- `path`: generated from `source`
 ## Where work lives
-- Tickets, code host, branch and commit style
 ## Not known
-- <question>: who or what can answer it
 ```
-
-Never put passwords, tokens or addresses of private systems in it. Name the setting, not its value.
 
 Show the part above the line in your reply.
 
-## Keeping it right
-
-When asked to refresh, or when the dependency, lock or build files have changed since the commit in the profile (`git diff --stat <id> -- <files>`), read those again and update only what changed. If the profile and the project disagree, the project is right.
+To refresh it, see what changed with `git diff --stat <commit id> -- <files>`, and read only those files again. If the profile and the project disagree, the project is right.
