@@ -57,9 +57,45 @@ Loading from a folder and from a Git address, all five skills and the checker, s
 
 With the new descriptions, Sonnet and Haiku each picked an expected skill, or none where none fits, for 28 of 28 first messages. Some messages allow two answers. This was a list to answer, not real use.
 
+### NestJS, Liferay and Medusa (2026-12-24)
+
+A later round on large, real projects: did shortening the skills lose anything, and do they help there? One run per case, inside Claude Code.
+
+**NestJS.** Four solved problems from Vendure, a shop system built on NestJS. The project's own tests for the real fixes decide, and they really ran. Each fails on the starting code and passes with the real fix.
+
+| Solved | No skills | Version 4 |
+|---|---|---|
+| Sonnet | 4 of 4 | 4 of 4 |
+| Haiku | 2 of 4 | 2 of 4 |
+
+- **No gain here.** Haiku solved one problem only with the skills and another only without them. In the second case it skipped a sentence that is plainly in the request.
+- Both Haiku runs of a third problem switched off something that was allowed before.
+- With the skills Haiku used about 30% more tokens and about half as much time again.
+- One check inside a hidden test was removed for every run, because it demanded the opposite of our request text. This was noticed when the first run failed on it.
+
+**Reviewing and investigating, Liferay and Medusa,** with Sonnet, by reading only:
+
+| | Version 3 | Version 4 |
+|---|---|---|
+| Half-finished and finished fixes judged correctly | 6 of 8 | 7 of 8 |
+| Requests where every place to change was found | 4 of 6 | 4 of 6 |
+
+The shorter texts were not worse. In investigations they also named fewer files that did not need a change. Both versions rejected one fix that was complete.
+
+**Changing Liferay code,** with Sonnet and version 4, investigate and build together. Two requests from an earlier round:
+
+| Places covered, judged by reading | No skills, earlier | Version 3 | Version 4 |
+|---|---|---|---|
+| Item details shown without permission | 2 of 3 | 3 of 3 | 3 of 3 |
+| Master page lost when a page is created or copied | 5 of 6 | 5 of 6 | 5 of 6 |
+
+New in this round: the changed modules were compiled, and no version 4 change added a compile error. Three changed files lie outside those modules and could only be checked roughly. **Liferay's own tests did not run,** because they need a complete running portal.
+
+During this round one test run used a Redis server that was already running on the computer. Nothing was left behind, but `build` now says to ask first. That line was added after the Sonnet runs on NestJS.
+
 ### Not measured
 
-`setup`, `investigate`, `review` and `ship` in their shorter form, and `trustme-checker`.
+`setup` and `ship` in their shorter form, and `trustme-checker`. `review` and `investigate` were only compared with version 3, not with no skills.
 
 ## Version 3 (2026-12-23)
 

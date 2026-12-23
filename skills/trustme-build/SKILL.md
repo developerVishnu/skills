@@ -32,6 +32,7 @@ If something existing gives what was asked, use it, switch it on or finish it, a
 - A test for each line that fails on the old code, with the expected result taken from the request.
 - If your tests use made-up values, also use it once the way the user will and look at the result.
 - Run the tests of everything you touched. Never weaken a test. What could not run is **not proven**: give the command.
+- Test only with data and services that the project's tests or you started. A database, queue or server that was already running belongs to someone: ask first.
 - A doubt you can test here, such as a large amount of data, is not a note either: test it.
 - Read your own `git diff`. Take back every line that no demand needs, changed line endings and formatting too.
 - Go through the checklist once more. A gap that a line covers is work, not a question. If there are several ways to close it, take the smallest and say which.
