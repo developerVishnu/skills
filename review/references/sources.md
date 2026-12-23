@@ -29,11 +29,11 @@ If neither works, ask for the diff. Do not review from the title and description
 
 ## Plan
 
-There is no diff, so skip step 2 of the review. Check instead:
+There is no diff. Do step 1 of the review, then check this in place of step 2:
 
-1. Does the rule match what the requester cares about, or only how they worded it?
+1. Does the plan cover every sentence of the request, in the request's own words, and solve what the requester is after?
 2. Is the cause shown with places in the code? Open them.
-3. Search for places the plan does not mention, as in step 3, before reading its own list.
+3. Compare the plan's places with your own list. Which are missing?
 4. Is each "safe" really safe? Open the ones that would hurt most.
 5. Does it do more than was asked, or design something that already exists?
 6. Does each step have a proof that would fail today?

@@ -5,114 +5,47 @@ description: Checks a change or a plan against what it is meant to achieve, incl
 
 # Review
 
-Decide whether the change does what it is for, and whether anything it should have touched is still untouched. Leave the code as it is; the review is the deliverable.
+Decide whether the change does everything it is for. Do not edit the code; the review is the result.
 
-The usual failure is reviewing only the lines in the diff. Those lines can be correct while the problem the change was meant to fix still happens through another path.
+The lines in the diff are usually right. What reviews miss is the place the diff never touched, and the claim that sounded right and was never run.
 
-To get the change from a commit, a branch or a pull request, or to review a plan, read [references/sources.md](references/sources.md). For local changes, use `git status` and `git diff HEAD`. To check whether a ticket is right, use an investigation instead.
+For a commit, branch, pull request or plan, read [references/sources.md](references/sources.md) first. For local changes use `git status` and `git diff HEAD`, and open new files. If you wrote the change in this conversation, say so and suggest a review by a fresh helper.
 
-If you wrote the change earlier in this conversation, say so and suggest a review in a new session. People and models both excuse their own gaps.
+## 1. List what the request covers, before you read the diff
 
-## 1. Write what the change must achieve
+Read the ticket or message, with its comments and linked items. Copy each sentence that demands something, **in its own words**. Do not sum them up in a rule of your own: the summary is where the wide word gets lost.
 
-Find out what the change is for: the ticket, message or prompt that asked for it, including its comments, parent and linked items. If an earlier investigation left a case file (`.work/<request-id>/case.md`), leave it closed until the end of step 3. Read first, its list becomes your list, and whatever it missed you miss too.
+For each sentence, list from the code every place it covers. A general word ("any", "every", "always") or the name of a kind of thing covers all of that kind, not only the example. Search the whole project for the names involved: the option, the value, the call, the text shown. Include methods, templates, sibling operations, special kinds of the same data, and records saved before the change.
 
-If nothing says what the change is for, work it out from the diff and commit messages, write it down as your assumption, and ask when two readings would lead to different verdicts.
+If nothing says what the change is for, work it out from the diff and say that it is your assumption.
 
-Before reading the diff, write the **rule** in your reply: one sentence that must hold once the change is in, in terms of the outcome the requester cares about.
+If `.work/<id>/case.md` exists, open it only after your own list is done, then check what it has and you do not.
 
-- Request: "Coupon applied twice when I refresh the payment page."
-- Rule: **an order never carries the same coupon twice.**
+## 2. Hold the diff against the list
 
-Words like "never", "must not" and "any" set how wide the rule is. Take them literally, within what can really happen (see step 4).
+Write one line per place: **done**, **missing**, or **not affected because …**.
 
-## 2. Check the changed lines
+- "Done" and "not affected" are claims. Where a claim rests on "this goes through the same code" or "this should also work", run that case. If you cannot, write "not run".
+- Open every place yourself. A list in the author's report or tests shows only what the author thought of.
 
-Read the whole diff, including new files, then the code around each change, not only the changed lines.
+Then read each changed line with the code around it: conditions, empty values, error paths, callers that relied on the old behaviour. Look for a swallowed error, a weakened test, a feature the installed version lacks or has deprecated, a query or remote call per item, a missing permission check, and files rewritten only by line endings.
 
-For each change, check that it does what it claims: the conditions, the cases it skips, empty and null values, error paths, and whether a check runs before or after the value it checks is used. Compare it with similar code that already works.
+Run the tests of the changed modules.
 
-Then look for these, using `.work/project.md` or the project's lock files for versions:
+## 3. Judge
 
-- **Hidden symptom**: the error is swallowed, retried or special-cased, and the cause is still there.
-- **Weakened test**: an assertion removed, loosened or skipped to make the change pass.
-- **Wrong version**: a feature the installed version does not have, or a new use of something it marks as deprecated.
-- **Cost**: a query or remote call per item, everything loaded to use a part, or new work on every request. Say how much data makes it matter.
-- **Access and input**: a new way to reach data without the permission check that similar code makes, or outside input used without validation.
-- **More than was asked**: changes the request does not need.
+- **Blocker**: a sentence of the request is still not true somewhere, or something that worked is broken. It stays a blocker if the gap is old, is outside the diff, or the author has already mentioned it. Say how it happens with real inputs. If you cannot, it is not a blocker.
+- **Minor**: everything else. A place on your list where the request is not met is never minor, however rare or "safe" it looks.
+- **Question**: only when both answers would leave the request fulfilled.
 
-## 3. Find where the rule can still break
+Only the requester can narrow the request, or an entry under `## Agreed` in the case file. A colleague's note, a comment or the author's report is a claim to check, not a limit.
 
-This is the step a review most often skips. Look for each of these, in code the diff did **not** touch:
+Before the verdict, reread the request once more, word by word, and ask of each noun: is there one of these I have not opened?
 
-- **Other ways in**: every caller, endpoint, job, import or admin action that reaches the same outcome without passing through the changed code.
-- **Later gates**: the last step before the outcome becomes permanent (completing, publishing, paying, sending). Records saved before the fix, or by a path the fix missed, arrive here.
-- **Other ways out**: every place the same data can be seen or inferred, including search indexes, filters, sorting, exports, events and logs.
-- **Copies**: the same faulty logic written elsewhere. Search for a distinctive line of the code that was fixed.
-- **Readers of what changed**: code that now receives a new null, error, value or order, including the user interface.
+**Ready** means no blockers.
 
-Search by name for the function, field or check that was changed, and open each use. Then look at what usually changes together with each changed file:
+## 4. Write it
 
-1. `git log --no-merges -n 10 --format="%h %s" -- path/to/file` lists its last changes.
-2. For those about similar behaviour, `git show --shortstat --format= <id>` gives the number of files. Skip mass edits with more than about 60, then list the others with `git show --name-only --format= <id>`. If a message names a ticket, `git log --format=%h --grep=<ticket>` finds its other commits.
+Start with a part for someone who does not read code, in everyday words and without file or code names: the verdict, what still goes wrong and for whom, what was run and what was not, and what they need to decide. Then the details: the list from step 2, blockers with `path:line` and how each one happens, minor points, questions, and what you did not check.
 
-Write down the places you found. **Then open the case file**, if there is one, and compare:
-
-- **Only in the case file:** open the code and judge it yourself. Its labels are claims to check, including the ones that say a place is safe.
-- **Only in your list:** keep it. The case file not mentioning a place says nothing about whether it is safe.
-- **Side notes** (such as "Noticed" or "Unknown"): leads, not requirements. One becomes a blocker only if you can show, with real inputs, that it breaks the rule from step 1 or something that worked for this project's own code or documented use.
-
-## 4. Judge each finding
-
-| Severity | When |
-|---|---|
-| **Blocker** | The rule can still be broken, through the change or around it, or the change breaks something that worked |
-| **Should** | A real weakness that does not break the rule: a missing test, a misleading message, a fragile spot |
-| **Nit** | Style, naming, wording |
-
-Five ways a review gets the severity wrong:
-
-- **Excused as old.** "This existed before the change" does not lower the severity. If the gap breaks the rule from step 1, it is a **Blocker**, however old it is.
-- **Excused as out of the diff.** A blocker is often in a file the diff never opened. That is where step 3 looks.
-- **Measured against the request's wording.** "The request only names X" describes how the problem was reported, not where it can happen. A copy of the same fault in Y breaks the same rule: **Blocker**.
-- **Deferred.** "Worth a follow-up ticket", "fix here or later" and "check with the requester" do not lower the severity. If the change ships as it is and the rule still breaks, it is a **Blocker**. Put a question under **Questions** only when every answer the requester could give keeps the rule.
-- **Raised for something that cannot happen.** A gap is a blocker only if you can say how it happens with real inputs and real data. Before calling it one, check for deliberate limits: tolerances, rounding, validation upstream, and tests that pin the behaviour on purpose. If the request's wording seems to forbid a deliberate limit, raise it as a question, not a blocker.
-
-Keep the review about this change. Point out where a fix is needed; leave the redesign to whoever fixes it.
-
-**Already agreed.** A loss or limit listed under `## Agreed` in the case file is not a blocker. Report it under **Should** if the person may not have known how far it goes. An open question with no recorded answer is not agreement: ask.
-
-**Sweep before the verdict.** Go back over every **Should**, **Question** and anything you called similar, related or a follow-up. For each one, write one line answering: *if this ships as it is, can the rule still be broken?* Yes means it becomes a **Blocker**. No means say what stops it.
-
-## 5. Write the review
-
-Verdict: **ready** only when there are no blockers.
-
-Save it as `.work/<request-id>/review.md` at the repository root, next to any case file, and do not commit it. Keep `.work/` out of version control: unless it is already ignored, add `.work/` to the file printed by `git rev-parse --git-path info/exclude`. If told to use another place or format, do that and keep these distinctions.
-
-The top part is for a person who does not read code. Write it last, in everyday words: no file or code names, and nothing the details do not show.
-
-```markdown
-# Review: <plain title>
-**Verdict:** Ready | Not ready
-**Why:** <one or two sentences: what still goes wrong, and for whom>
-**What must be fixed:** <in everyday words, or "Nothing">
-**How sure:** <what was checked by reading, what was run, what was not checked>
-**Your decision:** <questions with your recommendation, or "Nothing: ready to be sent">
-
----
-# Details
-**Rule:** <one sentence>
-## Blockers
-- `path:line`: what is wrong, and how the rule still breaks (inputs or steps)
-## Should
-- `path:line`: ...
-## Nits
-- `path:line`: ...
-## Questions
-- <for the requester: assumptions, deliberate limits that seem to conflict with the request>
-## Not checked
-- <what you could not verify, such as tests you could not run>
-```
-
-Leave out empty sections, except **Blockers** and **Not checked**: write "none" there only if that is true. Show the top part in your reply and stop there: whoever asked for the review takes the next step. If the person asked for it themselves and the verdict on their own change is ready, offer to prepare the push with the [ship skill](../ship/SKILL.md). Post nothing to a pull request or ticket until the person has seen the exact text and agreed.
+Save it as `.work/<id>/review.md` if that folder exists; it is never committed. Post nothing to a pull request or ticket until the person has seen the exact text and agreed. If the change is theirs and ready, offer to [ship](../ship/SKILL.md) it.
