@@ -2,6 +2,8 @@
 
 **In short:** the current skills did not make Sonnet or Haiku solve clearly more problems than they solve alone. The goal set beforehand was a clear gain, and it was not reached in two rounds. The one steady gain is cleaner changes.
 
+The skills were tested under their old names, without `trustme-`. This page still uses those names.
+
 Most cases ran once per model, so small differences mean nothing.
 
 ## Current version
@@ -56,6 +58,26 @@ Three problems with 16 places that a complete plan must name. Sonnet, plans only
 
 The current version is about half as long. All plans caught the false claim in the ticket that had one, also without a skill.
 
+### investigate and build in a very large project
+
+Four solved Liferay problems that had not been used before, one run each with Sonnet. The agent got the code from before the fix. The places a complete solution must cover (14) were fixed from the real fixes before any run. One ticket contained a false claim, and both sides caught it.
+
+**Nothing was compiled or run.** The solutions were judged by reading the code, by someone who knew which side each came from. `review` was left out.
+
+| Problem | Without skills | With `investigate` and `build` |
+|---|---|---|
+| Content dashboard shows items without permission | 2 of 3, and nobody can open file details any more | 3 of 3 |
+| File version label may contain a slash | 3 of 3 | 3 of 3 |
+| HTML in a payment method name runs as code | 2 of 2 | 2 of 2, the same code |
+| Pages lose a master page from a design library | 5 of 6 | 5 of 6 |
+| **Places covered** | **12 of 14** | **13 of 14** |
+
+- In the first problem, the run without skills looked files up under a name the permission check does not know, so it always answers no. Its report did not mention it. The run with skills handled the two names and wrote a test for all three kinds of content.
+- In the last problem, both miss the same rare copy case. Without skills, the master page is also lost when the page template itself lives in the library. That run said so but did not fix it. The run with skills handles it.
+- Cost with skills: about a third more tokens and roughly twice the time.
+- None of the four runs with skills saved the case file that `investigate` asks for.
+- Two clearer results in four single runs are a sign, not proof.
+
 ### setup and ship
 
 One run each with Sonnet, in a tiny project made for this test. There was no run without the skills, so this shows that they work, not that they help.
@@ -66,14 +88,15 @@ One run each with Sonnet, in a tiny project made for this test. There was no run
 
 ### Not tried
 
-- Whether the skills help with Opus, or in a very large project, in the current version
+- Whether the skills help with Opus in the current version
+- Compiled and tested changes in a very large project
 - The whole flow from the first request to the release in the current version
 - A real pull request, release or roll back
 - The current version against other public skill sets
 - Knowledge packs for one technology, such as Liferay, Medusa or MERN. None was built
 - Refactors, upgrades and splitting large work
 - Tickets read directly from Jira, Azure DevOps or GitHub
-- Any tool other than Claude Code
+- Doing real work in any tool other than Claude Code. On Windows, Claude Code 2.1.357, OpenCode 1.19.6 and Codex 0.180.0 were only checked to find all five skills after installation. Cursor was not opened
 
 # Earlier versions
 

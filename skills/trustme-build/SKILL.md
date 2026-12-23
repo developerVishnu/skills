@@ -1,5 +1,5 @@
 ---
-name: build
+name: trustme-build
 description: Writes and proves a code change. Use when asked to implement, fix, build, add, refactor, upgrade or finish something in existing code, from a ticket, a message or an approved plan, or to apply review comments.
 ---
 
@@ -48,4 +48,4 @@ Read your `git diff`: only lines the change needs, with no debug code and no fil
 
 Start with two or three sentences for someone who does not read code: what works now, whether it is proven, and what they need to decide. Then the checklist with the proof for each line, and the files changed. Save it as `.work/<id>/build.md` if that folder exists.
 
-Do not commit or push unless asked. For anything larger than a small fix, offer a [review](../review/SKILL.md) by a fresh helper that has not seen your reasoning.
+Do not commit or push unless asked. For anything larger than a small fix, offer a [trustme-review](../trustme-review/SKILL.md) by a fresh helper that has not seen your reasoning.

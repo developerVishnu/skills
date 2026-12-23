@@ -1,5 +1,5 @@
 ---
-name: investigate
+name: trustme-investigate
 description: Checks whether a request is right, finds where the change belongs and everything it touches, and plans the work before any code is written. Use when given a ticket, bug report, feature request, chat message or prompt asking for a change, when asked to review or check a ticket, to plan, estimate or split work, or to answer a "where/why does this happen" question about existing code, especially in a large or unfamiliar repository.
 ---
 
@@ -96,4 +96,4 @@ Leave out empty sections, except **Unknown**. Mark a claim **likely** if you inf
 
 Show the top part and stop. Add the answers under `## Agreed` with the date, because a later session sees only what is written down. If an answer changes the plan, correct the plan.
 
-If they asked for the work to be done, continue with [build](../build/SKILL.md) once they approve. If they asked only to check, plan or explain, you are finished.
+If they asked for the work to be done, continue with [trustme-build](../trustme-build/SKILL.md) once they approve. If they asked only to check, plan or explain, you are finished.

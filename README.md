@@ -1,6 +1,8 @@
-# Agent skills
+# trustme
 
-Five skills that take a request from "someone reported this" to "it is live and it works", for any project and any language.
+*"Trust me, it works."* These skills make the AI prove it.
+
+Five skills that take a request from "someone reported this" to "it is live and it works", for any project and any language. They work with Claude Code, OpenCode, Codex and Cursor.
 
 They give the work a fixed shape: the request is checked before it is built, every claim comes with its proof, and nothing leaves your computer without your yes.
 
@@ -8,33 +10,33 @@ They give the work a fixed shape: the request is checked before it is built, eve
 
 ```mermaid
 flowchart LR
-  S[setup<br/>once per project] --> I[investigate]
+  S[trustme-setup<br/>once per project] --> I[trustme-investigate]
   I --> A{{you approve<br/>the plan}}
-  A --> B[build]
-  B --> R[review]
+  A --> B[trustme-build]
+  B --> R[trustme-review]
   R --> P{{you approve<br/>the push}}
-  P --> H[ship]
+  P --> H[trustme-ship]
   R -. not ready .-> B
   H -. new problem .-> I
 ```
 
 | Skill | What it does for you |
 |---|---|
-| [setup](setup/SKILL.md) | Learns the project: exact versions, structure, rules, how to build and test |
-| [investigate](investigate/SKILL.md) | Checks whether the request is right, finds where the change belongs, and plans it |
-| [build](build/SKILL.md) | Writes a failing test, then the change that makes it pass, and shows real results |
-| [review](review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
-| [ship](ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
+| [trustme-setup](skills/trustme-setup/SKILL.md) | Learns the project: exact versions, structure, rules, how to build and test |
+| [trustme-investigate](skills/trustme-investigate/SKILL.md) | Checks whether the request is right, finds where the change belongs, and plans it |
+| [trustme-build](skills/trustme-build/SKILL.md) | Writes a failing test, then the change that makes it pass, and shows real results |
+| [trustme-review](skills/trustme-review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
+| [trustme-ship](skills/trustme-ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
 
-Start with `investigate`, for example "investigate this ticket and fix it: ...". After you approve the plan it goes on to `build`, which offers a `review`, which offers to `ship`. If you ask only for a check or a plan, it stops there. Pushing and going live each need their own yes.
+Start with `trustme-investigate`, for example "investigate this ticket and fix it: ...". After you approve the plan it goes on to `trustme-build`, which offers a `trustme-review`, which offers to `trustme-ship`. If you ask only for a check or a plan, it stops there. Pushing and going live each need their own yes.
 
 Let the review run in a fresh session, because people and models both excuse their own mistakes.
 
-You can start anywhere, and for a small, clear change you should: `build` works without a plan, `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
+You can start anywhere, and for a small, clear change you should: `trustme-build` works without a plan, `trustme-review` works on a pull request nobody investigated, and `trustme-investigate` can simply check a ticket.
 
 ## What you get
 
-`setup` and `investigate` save a short file in `.work/`, and the later steps add theirs next to it. The folder stays on your computer and out of your project's history. Every result starts with a brief in everyday words:
+`trustme-setup` and `trustme-investigate` save a short file in `.work/`, and the later steps add theirs next to it. The folder stays on your computer and out of your project's history. Every result starts with a brief in everyday words:
 
 > **What's wrong:** If the same product is on two lines of an order, the shop checks each line separately. With 10 in stock, two lines of 6 both pass, so 12 are sold.
 >
@@ -57,28 +59,57 @@ The technical details come below it, each with the file and line, or the command
 
 These are instructions, not locks. Read the brief before you approve, and keep your tool's own permission settings on.
 
+## Install
+
+You need [Node.js](https://nodejs.org) 22.20 or newer. In your project folder, run:
+
+```
+npx skills add developerVishnu/skills -s "*" -a claude-code -a opencode -a codex -a cursor
+```
+
+- Leave out the tools you do not use.
+- Add `-g` to install for all your projects instead of this one.
+- Add `--copy` if your computer does not allow links between folders.
+- Update later with `npx skills update`, remove with `npx skills remove`.
+
+This uses the open-source installer [skills](https://github.com/vercel-labs/skills). It sends anonymous usage data; set `DISABLE_TELEMETRY=1` to turn that off, together with its security check.
+
+**Without the installer:** download this repository and copy the five folders inside `skills/` to the place your tool reads. For all your projects, use the same folder in your home directory.
+
+| Tool | Folder in your project | Call a skill yourself |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `/trustme-investigate` |
+| OpenCode | `.agents/skills/` | "use the trustme-investigate skill", or `@trustme-investigate` in version 2 |
+| Codex | `.agents/skills/` | `$trustme-investigate` |
+| Cursor | `.agents/skills/` | `/trustme-investigate` |
+
+If a skill does not show up, restart the tool.
+
 ## Use
 
-1. Copy the skill folders into the place your coding tool reads skills from. For Claude Code that is `.claude/skills/` in your project.
-2. Once per project, say "set up this project".
-3. Then ask in your own words: "fix this ticket: ...", "check whether this ticket is right", "review PR 42", "ship it".
-
-The folder names are common words. If your tool already has a command with the same name, such as `review`, ask for the skill by its path or rename the folder and the `name` line in its `SKILL.md`.
+1. Once per project, say "set up this project".
+2. Then ask in your own words: "investigate this ticket and fix it: ...", "check whether this ticket is right", "review PR 42", "ship it". The tool picks the skill. To be sure, call it by name as shown above, especially in Codex, which may see only the names of the skills and not what they are for.
 
 Tickets can come from anywhere. Pasted text always works. Jira, Azure DevOps and GitHub work when your coding tool is connected to them.
 
-The skills are plain Markdown and need only Git. So far they have been tried in Claude Code only; other tools that read `SKILL.md` files may work, but that is not checked yet.
+The skills are plain Markdown and need only Git. **All quality tests so far ran in Claude Code.** OpenCode and Codex were only checked to find all five skills after installation. Cursor was not tried: its documentation names the folder used here. How well the skills work in these three is not known yet.
 
 ## Does it work?
 
 Measured on real, already solved Django problems, with the project's own hidden tests as the judge:
 
-| Problems not used while writing the skills | Without skills | With `build` |
+| Problems not used while writing the skills | Without skills | With `trustme-build` |
 |---|---|---|
 | Solved | 35 of 40 | 36 of 40 |
 | Whole files rewritten by accident | 12 of 40 | 0 of 40 |
 | Time per problem | | about 1.5 to 2 times as long |
 
+On four Liferay problems, a much larger project, Sonnet covered 13 of 14 places with the skills and 12 of 14 without, and avoided one serious mistake. Those changes were only read, not run, so this is a first sign.
+
 So use them if you want readable changes, briefs in everyday words, proof for each claim and a fixed point for your yes. Do not use them expecting a cheaper model to solve problems it could not solve before.
 
 [TESTING.md](TESTING.md) has the details, what went wrong, and what was never tried.
+
+## Licence
+
+[MIT](LICENSE)

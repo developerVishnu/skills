@@ -1,5 +1,5 @@
 ---
-name: setup
+name: trustme-setup
 description: Records the facts about a project that later work needs, such as exact versions, structure, conventions, and how to build and test, each with its source. Use once when starting work in a repository, when asked to set up or learn a project, or when its versions, build or structure have changed.
 ---
 

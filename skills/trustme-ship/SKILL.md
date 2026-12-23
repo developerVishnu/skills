@@ -1,5 +1,5 @@
 ---
-name: ship
+name: trustme-ship
 description: Takes a finished change to a commit, a pull request and a release, and checks that it works afterwards, asking before anything leaves the computer. Use when asked to commit, push, open a pull request, write release notes, release, deploy, roll back, or check a change after it went live.
 ---
 
@@ -13,7 +13,7 @@ To release, deploy, roll back or check afterwards, read [references/release.md](
 
 ## 1. Check it is ready
 
-- Has it been reviewed, and is the code unchanged since? If not, say so, offer a [review](../review/SKILL.md) and let the person decide.
+- Has it been reviewed, and is the code unchanged since? If not, say so, offer a [trustme-review](../trustme-review/SKILL.md) and let the person decide.
 - Run the project's tests and checks on exactly what will be sent. Report the real results.
 - Collect everything marked **not proven**.
 

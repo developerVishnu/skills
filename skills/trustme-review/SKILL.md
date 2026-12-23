@@ -1,5 +1,5 @@
 ---
-name: review
+name: trustme-review
 description: Checks a change or a plan against what it is meant to achieve, including places it did not touch but should have, before it is pushed or merged. Use when asked to review, check or approve local changes, a diff, a commit, a branch, a pull request or a plan, or to say whether a fix is complete and ready to push.
 ---
 
@@ -48,4 +48,4 @@ Before the verdict, reread the request once more, word by word, and ask of each 
 
 Start with a part for someone who does not read code, in everyday words and without file or code names: the verdict, what still goes wrong and for whom, what was run and what was not, and what they need to decide. Then the details: the list from step 2, blockers with `path:line` and how each one happens, minor points, questions, and what you did not check.
 
-Save it as `.work/<id>/review.md` if that folder exists; it is never committed. Post nothing to a pull request or ticket until the person has seen the exact text and agreed. If the change is theirs and ready, offer to [ship](../ship/SKILL.md) it.
+Save it as `.work/<id>/review.md` if that folder exists; it is never committed. Post nothing to a pull request or ticket until the person has seen the exact text and agreed. If the change is theirs and ready, offer to [trustme-ship](../trustme-ship/SKILL.md) it.
