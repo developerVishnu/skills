@@ -1,0 +1,13 @@
+{
+  "name": "trustme",
+  "version": "4.0.0",
+  "description": "Skills, a checker and a finish check for the full development life cycle in OpenCode 1 and 2",
+  "type": "module",
+  "main": "plugin/index.js",
+  "exports": { ".": "./plugin/index.js", "./server": "./plugin/index.js" },
+  "files": ["plugin", "skills", "agents"],
+  "scripts": { "test": "node --test plugin/core.test.js" },
+  "license": "MIT",
+  "repository": "github:developerVishnu/skills",
+  "private": true
+}

@@ -1,53 +1,43 @@
 ---
 name: trustme-build
-description: Writes and proves a code change. Use when asked to implement, fix, add, refactor or upgrade something, to carry out an approved plan, or to apply review comments.
+description: Writes and proves a code change. Use when asked to implement, fix, add, refactor, upgrade or migrate something, to carry out an approved plan, or to apply review comments.
 ---
 
 # Build
 
-Changes usually fail in one of two ways: the reported case works but another case the request also covers does not, or the new tests pass while the real thing does not work. Work from a checklist to prevent both.
+Read `.work/project.md` and `.work/<id>/case.md` if they exist. For a refactor, upgrade or migration also read [refactor-upgrade.md](references/refactor-upgrade.md); for review comments, [review-comments.md](references/review-comments.md).
 
-If `.work/<id>/case.md` or `.work/project.md` exists, read it first. For a refactor or upgrade, also read [references/refactor-upgrade.md](references/refactor-upgrade.md); for review comments, [references/review-comments.md](references/review-comments.md).
+## 1. Should this be built?
 
-## 1. Turn the request into a checklist
+- **Is the request right?** Compare it with what the code, its comments, tests and history say was intended. Causes and solutions it names are guesses.
+- **Is it there already?** Look in this order: this project, including features that are switched off and unfinished branches (`git branch -a`); the framework and libraries in their installed version, by opening their source or docs; a setting or small extension. Only then something new.
 
-Write it in your reply before you edit anything.
+If something existing gives what was asked, use it, switch it on or finish it, and say so. If the request is wrong, or the better way gives a different result, stop before you edit. Start your reply with **🚩 Red flag**: what you found, the proof, your suggestion, and what they need to decide. Without proof there is no flag. Otherwise go on without asking.
 
-- **One line for every demand**, in the request's own words. The reported example is only one of the lines.
-- **Take wide words literally.** "Any", "every", "never", "always" and "the same as" each need the full list of cases they cover. Get that list from the code, not from memory: every kind, operation and entry point that the code handles for the normal case, and every other place that has the same faulty line or makes the same call. Search for it. One line per case.
-- **When the request says what the result should match or where it should go**, find that exact mechanism in the code and use it. Something similar is not the same.
-- **Treat causes and solutions suggested in the request as guesses.** Check each in the code. If one is wrong, do not follow it; say why.
+## 2. Write a checklist
 
-Ask before you start only if two readings lead to different changes, or if data could be lost. If nobody can answer, choose, and say what you chose.
+- One line for every demand, in the request's own words. The example it gives is only one of the cases.
+- "Any", "every", "never" and "the same as" cover every case the code knows: list them by searching, one line each.
+- **Look around the change**: who calls or reads it, copies of the same logic, and what later steps do with the result.
 
-## 2. Make the change
+## 3. Change it
 
-- `git status` first. Changes that are already there belong to someone: leave them alone. On the main branch, make a new branch.
-- Fix the cause in the place all the cases share, not once per symptom. Do not swallow the error or special-case the reported value.
-- The best change is the smallest one that meets every line. Before you write a helper, search the project for one that already does the job, and use it. Write the rest the way nearby code does. Check in the installed version that what you use exists and is not deprecated. No query or remote call per item in a loop.
+- `git status` first. Edits that are already there belong to someone. On the main branch, make a new branch.
+- Fix the cause where all cases meet. Change only what a line of the checklist needs; report other problems, do not fix them.
+- Think of the real amount of data: no query or remote call per item, and nothing that breaks with many items.
+- Take what exists in the installed version and is not deprecated. Write it the way nearby code does.
 
-## 3. Prove every line
+## 4. Prove it
 
-- Write a test for each line and see it fail on the old code. A test that passes on the old code proves nothing.
-- Take the expected result from the request, not from what your code returns.
-- "The same rule applies here" is a guess until a test of that case has run.
-- **Use it once the way the user will** whenever your tests hand the code values you made up, or skip a part the user goes through: run the real page, command or call in a small throwaway project, with what the running system really passes in. Look at what comes out and put it in your report. Tests that already go the user's whole way are enough.
-- While you work, run only the tests your last edit can affect. At the end, run the tests of every module you touched, once. Repeat a run only after a change. Never weaken a test to make it pass.
-
-If something cannot be run here, or you skipped it, write **not proven** and the command that would prove it.
-
-## 4. Before you say it is done
-
-Go through the checklist again. Each line is proven, or it is not done.
-
-**A gap you know about is work, not a note.** If you are about to write "not covered", "out of scope" or "left as it is" about something a line covers, go back and fix it. Leave it only if it needs a decision from the person, and then ask. Problems the request does not cover are the ones you only mention.
-
-Read your `git diff`: only lines the change needs, with no debug code and no files rewritten by changed line endings.
-
-**Write down the traps you met**, so the next session does not pay for them again: a command that does not work here and the one that does, a second file that must change too, a test that already failed before your change. One line each under `## Traps` in `.work/project.md`: what goes wrong, and what works. Only what you saw happen, no general advice. If the file is new, add `.work/` to the file printed by `git rev-parse --git-path info/exclude`.
+- A test for each line that fails on the old code, with the expected result taken from the request.
+- If your tests use made-up values, also use it once the way the user will and look at the result.
+- Run the tests of everything you touched. Never weaken a test. What could not run is **not proven**: give the command.
+- A doubt you can test here, such as a large amount of data, is not a note either: test it.
+- Read your own `git diff`. Take back every line that no demand needs, changed line endings and formatting too.
+- Go through the checklist once more. A gap that a line covers is work, not a question. If there are several ways to close it, take the smallest and say which.
 
 ## 5. Report
 
-Start with two or three sentences for someone who does not read code: what works now, whether it is proven, and what they need to decide. Then the checklist with the proof for each line, the files changed, and the traps you wrote down, or "no traps met". Save it as `.work/<id>/build.md` if that folder exists.
+First two or three everyday sentences: what works now, whether it is proven, what they need to decide. Then each line with its proof, the files, and problems you noticed. If the project cost you a wrong attempt, such as a command that does not work here, add it with the one that does under `## Traps` in `.work/project.md`, and keep `.work/` out of Git with `.git/info/exclude`.
 
-Do not commit or push unless asked. For anything larger than a small fix, offer a [trustme-review](../trustme-review/SKILL.md) by a fresh helper. Start it with an empty context, not a copy of this conversation, and give it only the request and where the change is.
+Commit or push only when asked. For anything larger, offer a [review](../trustme-review/SKILL.md) by a helper that has not seen this conversation.
