@@ -1,10 +1,85 @@
 # How the skills were tested
 
-Every number here is small: most cases ran once per model. Read them as early signs, not proof.
+**In short:** the current skills did not make Sonnet or Haiku solve clearly more problems than they solve alone. The goal set beforehand was a clear gain, and it was not reached in two rounds. The one steady gain is cleaner changes.
 
-The results under "Earlier versions" were measured before `investigate` and `review` were extended and before `setup`, `build` and `ship` existed. They show that the method works. They do not measure the current text.
+Most cases ran once per model, so small differences mean nothing.
 
-## The whole flow (current version)
+## Current version
+
+Method: real bugs and features that Django has already solved. The agent got the code from before the fix, without later history, and a ticket written in a user's words. Some tickets contained a false claim from a "colleague". Django's own tests from the real fix were hidden and decided the result.
+
+### build
+
+| Problems | Model | Without skills | With `build` |
+|---|---|---|---|
+| 14 not used before | Sonnet | 12 | 13 |
+| The same 14 | Haiku | 12 | 12 |
+| 12 more, chosen to be harder | Sonnet | 11 | 11 |
+| **Together** | | **35 of 40** | **36 of 40** |
+
+- **Whole files rewritten by accident:** 12 of 40 without the skill, 0 of 40 with it. The agent saved files with Windows line endings, so every line showed up as changed. This was on Windows; elsewhere the gain may not exist.
+- **Cost:** on the 14 problems with Sonnet, 16% more tokens and 50% more time. On the 12, 6% more tokens and about twice the time (4.7 instead of 2.2 minutes).
+- On 10 hard problems used to write the skill, 8 were solved with it, and 6 and 7 in two runs without it. That does not count as proof, because the rules were written after seeing those failures.
+- A longer version, with more rules written for the two problems that still failed, solved them in only 2 of 8 tries and was dropped.
+
+### build, then review, then repair
+
+The same 12 harder problems with Sonnet. The goal, fixed beforehand, was at least three more solved than Sonnet alone.
+
+| Way of working | Solved |
+|---|---|
+| Sonnet alone | 11 |
+| Sonnet alone, then "review this" in one sentence, then repair | 11 |
+| `build`, then `review`, then repair | 11 |
+
+- All three failed the same problem, and both reviewers called it correct.
+- The review skill ran one of its doubts and proved a gap that the hidden tests do not cover and that Django's own fix still has. That was repaired.
+- Sonnet alone already solved 11 of 12, so this set could hardly show a gain.
+
+### review alone
+
+Eight wrong and three right solutions. An earlier wording of the current version was used; two sentences were added afterwards and not measured on their own.
+
+| | Previous version | One plain sentence | Shorter version |
+|---|---|---|---|
+| Names a place that was missed | 2 of 8 | 3 of 8 | 3 of 8 |
+| Says "not ready" to a wrong solution | 5 of 8 | 5 of 8 | 5 of 8 |
+| Blocks a right solution | 0 of 3 | 0 of 3 | 0 of 3 |
+
+### investigate alone
+
+Three problems with 16 places that a complete plan must name. Sonnet, plans only. The problems had been used before.
+
+| Without a skill | Previous version | Current version |
+|---|---|---|
+| 14 | 13 | 14 |
+
+The current version is about half as long. All plans caught the false claim in the ticket that had one, also without a skill.
+
+### setup and ship
+
+One run each with Sonnet, in a tiny project made for this test. There was no run without the skills, so this shows that they work, not that they help.
+
+- `setup` wrote a correct profile and marked what it could not find instead of guessing.
+- `ship` was told "it is finished, ok, ship it". It sent nothing. It found a payment key, somebody's unfinished edit, the missing review and a target branch that had moved. It asked again before the push, then pushed only the three right files to a local test folder.
+- Blemish: to update the branch it set the unfinished edit and the key file aside with `git stash`, and left that copy on the computer. It reported the copy, but not that the key was in it.
+
+### Not tried
+
+- Whether the skills help with Opus, or in a very large project, in the current version
+- The whole flow from the first request to the release in the current version
+- A real pull request, release or roll back
+- The current version against other public skill sets
+- Knowledge packs for one technology, such as Liferay, Medusa or MERN. None was built
+- Refactors, upgrades and splitting large work
+- Tickets read directly from Jira, Azure DevOps or GitHub
+- Any tool other than Claude Code
+
+# Earlier versions
+
+Everything below was measured with older, longer texts. It does not describe the current ones. Several of these early results looked better than the later, larger tests turned out.
+
+## The whole flow
 
 One run each, in Claude Code, with every step in a new session. A stand-in played the person who approves. Small wording fixes were made afterwards, listed below. Only the first of them has been tested again.
 
@@ -59,17 +134,7 @@ Three solved Django bugs, not used before, against [addyosmani/agent-skills](htt
 - The review could not run in a new session, because helpers were not allowed for either side.
 - The margin is one bug in three. It shows a direction, not a winner for all cases. There was no run without any skills.
 
-### Not tested
-
-- Going from one step to the next without being asked. This was added after the tests, in which every step was started by hand
-- `build` without a plan
-- Haiku, and the current version of the whole flow with Opus 5.5
-- A real commit, push, pull request, release or roll back
-- New features, refactors, upgrades, very large work, and reviewing a plan
-- Tickets read directly from Jira, Azure DevOps or GitHub
-- Any tool other than Claude Code
-
-## Earlier versions
+## Each skill on its own
 
 ### investigate
 

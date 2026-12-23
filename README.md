@@ -2,7 +2,9 @@
 
 Five skills that take a request from "someone reported this" to "it is live and it works", for any project and any language.
 
-They are made for large codebases, where the hard part is not writing the change. It is finding every place it belongs, and knowing that it works.
+They give the work a fixed shape: the request is checked before it is built, every claim comes with its proof, and nothing leaves your computer without your yes.
+
+**Do they make the AI solve more problems?** In our tests, no: about as many as without them. What they measurably did was keep changes clean. See [Does it work?](#does-it-work)
 
 ```mermaid
 flowchart LR
@@ -24,15 +26,15 @@ flowchart LR
 | [review](review/SKILL.md) | Checks local changes, a commit, a branch, a pull request or a plan, including what was missed |
 | [ship](ship/SKILL.md) | Commit, pull request, release, way back, and the check afterwards |
 
-You ask once, for example "fix this ticket: ...", and say yes twice: to the plan, and to the push. The steps in between follow each other by themselves. If you ask only for a check or a plan, it stops there. Going live always needs its own yes.
+Start with `investigate`, for example "investigate this ticket and fix it: ...". After you approve the plan it goes on to `build`, which offers a `review`, which offers to `ship`. If you ask only for a check or a plan, it stops there. Pushing and going live each need their own yes.
 
-The review runs in a fresh session, because people and models both excuse their own mistakes. If your tool cannot start one by itself, you are asked to open it.
+Let the review run in a fresh session, because people and models both excuse their own mistakes.
 
-You can also start anywhere. `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
+You can start anywhere, and for a small, clear change you should: `build` works without a plan, `review` works on a pull request nobody investigated, and `investigate` can simply check a ticket.
 
 ## What you get
 
-Each step leaves a short file in `.work/`, which stays on your computer and out of your project's history. Each file starts with a brief in everyday words:
+`setup` and `investigate` save a short file in `.work/`, and the later steps add theirs next to it. The folder stays on your computer and out of your project's history. Every result starts with a brief in everyday words:
 
 > **What's wrong:** If the same product is on two lines of an order, the shop checks each line separately. With 10 in stock, two lines of 6 both pass, so 12 are sold.
 >
@@ -46,14 +48,14 @@ Each step leaves a short file in `.work/`, which stays on your computer and out 
 
 The technical details come below it, each with the file and line, or the command, it came from.
 
-## What the skills will not do
+## What the skills tell the AI not to do
 
 - Push, post, merge or release without your yes to that exact action
 - Say something works without having run it. If tests cannot run, the work is marked **not proven**
 - Change a request silently. Wrong points are reported with proof, and you decide
 - State a version from memory, or add new use of something your version marks as deprecated
 
-This lowers the chance of made-up answers. It does not remove it, so read the brief before you approve.
+These are instructions, not locks. Read the brief before you approve, and keep your tool's own permission settings on.
 
 ## Use
 
@@ -69,4 +71,14 @@ The skills are plain Markdown and need only Git. So far they have been tried in 
 
 ## Does it work?
 
-See [TESTING.md](TESTING.md) for what was measured, what went wrong and what is not known yet.
+Measured on real, already solved Django problems, with the project's own hidden tests as the judge:
+
+| Problems not used while writing the skills | Without skills | With `build` |
+|---|---|---|
+| Solved | 35 of 40 | 36 of 40 |
+| Whole files rewritten by accident | 12 of 40 | 0 of 40 |
+| Time per problem | | about 1.5 to 2 times as long |
+
+So use them if you want readable changes, briefs in everyday words, proof for each claim and a fixed point for your yes. Do not use them expecting a cheaper model to solve problems it could not solve before.
+
+[TESTING.md](TESTING.md) has the details, what went wrong, and what was never tried.
