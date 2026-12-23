@@ -1,12 +1,67 @@
 # How the skills were tested
 
-**In short:** the current skills did not make Sonnet or Haiku solve clearly more problems than they solve alone. The goal set beforehand was a clear gain, and it was not reached in two rounds. The one steady gain is cleaner changes.
+**In short:** strong models solve most problems without these skills. For weaker models the skills looked slightly better on requests with traps, by one task in six, which can be chance. In an earlier round they kept changes cleaner. The finish check closes some gaps that the AI saw and left open. None of this is proven with large numbers.
 
 The skills were tested under their old names, without `trustme-`. This page still uses those names.
 
 Most cases ran once per model, so small differences mean nothing.
 
-## Latest changes (2026-12-23)
+## Version 4 (2026-12-23): shorter skills and the OpenCode plugin
+
+The skills were cut to roughly half their length. They now first ask whether anything should be built. The plugin with the finish check is new.
+
+Each case ran once or twice per version, so read these as signs, not as proof. The skills were tested by Claude models inside Claude Code. The plugin was tested inside OpenCode 1.19.6 and 2.6.7 with free models on a tiny project. **Sonnet, Opus and Haiku were not tried inside OpenCode**, because that needs a sign-in.
+
+### Skills
+
+A small made-up shop project with eight requests, each with a trap: the feature exists and is switched off, the framework already offers it, the request contradicts a contract, half the work is on a forgotten branch, the obvious way breaks with many orders. Hidden tests decide.
+
+| Haiku, six of the eight | Solved |
+|---|---|
+| No skills | 4 of 6 |
+| Version 3 | 3 of 6 |
+| Version 4, first text | 5 of 6 |
+| Version 4, after corrections, seven further runs | 7 of 7 |
+
+One task more or less can be chance, so the first three rows show no proven gain. The corrections were made after seeing the first results on the same requests, so the last row is not independent. Sonnet solved nearly all eight without skills. The differences: without skills it removed a discount that was agreed by contract, and overlooked the unfinished branch.
+
+**On a second project, not used while writing, there was no difference:** Haiku solved 6 of 6 with the skills and 5 of 6 without, and the one miss came from an unclear request.
+
+**Four hard Django problems**, all used in earlier rounds, first try, one run each. Sonnet solved 3 of 4 (F4, H1, H4), Haiku 0 of 4. For Haiku the shorter skills did not help here.
+
+### Finish check
+
+The check was given to runs that had finished with a gap.
+
+| Runs with a gap | Closed |
+|---|---|
+| Shop project, first wording | 0 of 4 |
+| Shop project, second and final wording (tuned on these) | 4 of 4 |
+| Django, second wording, tuned on the shop project only | 2 of 4 |
+| Django, final wording, the gaps still open and F4 | 0 of 3 |
+
+- **The goal set beforehand was to close at least half of the gaps. On Django it was missed: 2 of 5 runs.** Counting the shop project it is 6 of 9, but the wording was tuned there. The check stays because it broke nothing, and it can be switched off.
+- The final wording adds a search for similar places. It found one that was missing in the shop project, and in H1 it brought the missed cases from 3 to 1. All three runs it left unsolved were Haiku.
+- The two closed Django gaps are the same problem, F5, with Sonnet and with Haiku. In eight earlier runs without the check it was solved once.
+- The first wording failed because the AI called every gap "a decision for you". The final one says that a choice between two repairs is not a question.
+- Four runs that were already right stayed right: two with the first wording, one with the second, one with the final wording. In that last one, a one-line fix stayed a one-line fix.
+- Cost: the conversation grew by about 5 to 20%, and the work took up to 60% longer.
+
+### Plugin mechanics, tried for real in both versions
+
+Loading from a folder and from a Git address, all five skills and the checker, sending back exactly once, keeping the chosen model, silence after a stop (version 1 only), stopping a push and a forced push against a local test server, letting harmless commands through, and the option for allowed pushes.
+
+**Not tried:** the terminal and desktop screens, a running background task in version 1, several projects at once, macOS and Linux, and most commands on the guard's list outside its own tests.
+
+### Picking the right skill
+
+With the new descriptions, Sonnet and Haiku each picked an expected skill, or none where none fits, for 28 of 28 first messages. Some messages allow two answers. This was a list to answer, not real use.
+
+### Not measured
+
+`setup`, `investigate`, `review` and `ship` in their shorter form, and `trustme-checker`.
+
+## Version 3 (2026-12-23)
 
 After reading current studies and advice from people who build coding agents, a few things changed: shorter descriptions, a project profile that holds only what would surprise a newcomer, notes about traps, fewer repeated test runs, and a reviewer that starts with an empty context. Old and new texts were then compared. All runs with Sonnet unless noted.
 

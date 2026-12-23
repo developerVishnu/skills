@@ -142,7 +142,7 @@ Small tests, so take them as signs:
 
 - **Requests with traps** (already built, wrong, half done, slow with much data), Haiku, first try: 4 of 6 solved without skills, 5 of 6 with them. On a second project 5 of 6 without, 6 of 6 with. Both differences are one task and can be chance.
 - **Strong models** such as Sonnet solve most things alone. In single runs the skills stopped before a wrong request was built. They also keep changes small: in an earlier round with version 3, 0 of 40 files were rewritten by accident instead of 12 of 40.
-- **Finish check:** on Django problems it was not tuned for, it closed 2 of 4 gaps the AI had left open. It broke none of the four right solutions it was tried on, though its wording changed in between.
+- **Finish check:** on hard Django problems it was not tuned for, 2 of 5 unfinished solutions became complete. That is less than hoped. It broke none of the four right solutions it was tried on, though its wording changed in between.
 - **Cost:** with the skills and the check, a change takes clearly longer.
 
 The skills were tested with Claude models in Claude Code. In OpenCode the plugin was tested in both versions with free models, but not with Sonnet, Opus or Haiku. Codex was only checked to find the skills, and Cursor was not tried.
